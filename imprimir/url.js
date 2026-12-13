@@ -1,1 +1,1 @@
-window.URL_APP = "https://ejemplo.com/";
+window.URL_APP = "https://dapper-swan-a8588f.netlify.app/";
