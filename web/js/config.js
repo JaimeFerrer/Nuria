@@ -13,7 +13,7 @@ window.CONFIG = {
   expedienteHash: 'd65a0dda0be16d46960084cc608769bdb361213da46788121f47e6e48c0be95b',
 
   // Nombre del espectáculo (se muestra al final, al abrir el maletín)
-  espectaculo: 'el espectáculo que tanto te gusta',
+  espectaculo: 'Ilustres Ignorantes',
 
   // Mensaje final de Jaime (puedes usar saltos de línea con \n)
   mensajeFinal:
