@@ -1,0 +1,24 @@
+# 🔐 Soluciones (¡solo para Jaime!)
+
+> No compartas este archivo ni lo subas a la web. Solo se publica la carpeta `web/`.
+
+| # | Prueba | Mecánica | Respuesta | Letra que da |
+|---|--------|----------|-----------|--------------|
+| — | Acceso | Número de expediente de la notificación impresa | `NJ-1225` | — |
+| 1 | La declaración del detenido | Acróstico (primera letra de cada frase) | **RELOJ** | C |
+| 2 | El reloj parado | Cifrado César; el reloj marca las 7 → desplazamiento 7 (`JAIME ES INOCENTE. LA CLAVE ES CASCABEL`) | **CASCABEL** | I |
+| 3 | Las luces del árbol | Código Morse con luces y sonido | **MUERDAGO** | A |
+| 4 | El crucigrama del muérdago | TURRON, ESTRELLA, MELCHOR, RENO, FUEGOS, CARBON, INVIERNO, REGALO → casillas rojas | **TELEFONO** | N |
+| 5 | La última llamada | Teclado de móvil antiguo (multitap): 33·7777·7·33·5·666 | **ESPEJO** | E |
+| 6 | El espejo del calabozo | Adivinanza escrita en espejo | **PIANO** | N |
+| 7 | La partitura del doble fondo | Notas Do-La-Fa-Mi → notación inglesa C-A-F-E | **CAFE** | C |
+| 8 | El ticket de la cafetería | ☕=2, 🥐=5, 🍪=1, 🍩=2 (respetando el orden de operaciones) | **2512** | I |
+| 9 | La sopa de letras | Las 9 letras que sobran | **ORDENALAS** | O |
+| 10 | El maletín | Anagrama de las 9 letras: C I A N E N C I O | **INOCENCIA** | — |
+
+Las tildes, mayúsculas y espacios dan igual: `muérdago`, `Muerdago` y `MUERDAGO` valen.
+
+Cada prueba tiene 2 ayudas que Nuria puede pedir si se atasca.
+
+Si Nuria pierde el progreso (cambia de móvil, borra datos…), tendrá que repetir las pruebas.
+Para empezar de cero a propósito: abre la URL añadiendo `?reiniciar` al final.

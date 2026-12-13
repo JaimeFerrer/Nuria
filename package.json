@@ -1,0 +1,15 @@
+{
+  "name": "expediente-maletin",
+  "private": true,
+  "type": "module",
+  "description": "Juego de acertijos: el caso del maletín sospechoso",
+  "scripts": {
+    "servir": "npx --yes serve web -l 8080",
+    "qr": "node tools/generar-qr.mjs",
+    "cifrar": "node tools/cifrar-entradas.mjs",
+    "hash": "node tools/hash.mjs"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

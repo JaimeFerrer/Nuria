@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Notificación — Expediente NJ-1225</title>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #888; font-family: 'Inter', Arial, sans-serif; color: #1a1a1a; }
+  .hoja {
+    width: 210mm; height: 297mm; margin: 10mm auto; background: #fff; position: relative; overflow: hidden;
+    padding: 16mm 18mm 14mm; box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  }
+  @media print { body { background: #fff; } .hoja { margin: 0; box-shadow: none; } .no-imprimir { display: none; } }
+
+  .cabecera { display: flex; align-items: center; gap: 14px; border-bottom: 3px double #0f1a2e; padding-bottom: 10px; }
+  .escudo {
+    width: 58px; height: 64px; border-radius: 50% 50% 46% 46%; background: #0f1a2e; color: #e3b341;
+    display: grid; place-items: center; font-size: 34px; box-shadow: 0 0 0 3px #e3b341 inset;
+  }
+  .org h1 { margin: 0; font-size: 15pt; letter-spacing: .04em; color: #0f1a2e; }
+  .org div { font-size: 8.5pt; color: #555; letter-spacing: .06em; }
+  .ref { margin-left: auto; text-align: right; font-size: 8.5pt; color: #333; }
+  .ref b { font-family: 'Special Elite', monospace; font-size: 12pt; color: #b3262e; }
+
+  h2 { text-align: center; font-size: 15pt; margin: 9mm 0 1mm; letter-spacing: .12em; }
+  .subtitulo { text-align: center; font-size: 9pt; color: #555; margin-bottom: 7mm; }
+
+  table.datos { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 6mm; }
+  table.datos td { border: 1px solid #999; padding: 5px 8px; }
+  table.datos td:first-child { width: 36%; background: #eef1f6; font-weight: 600; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .05em; }
+  .maquina { font-family: 'Special Elite', 'Courier New', monospace; font-size: 11pt; }
+
+  .texto { font-size: 10.5pt; line-height: 1.55; text-align: justify; }
+  .texto p { margin: 0 0 3mm; }
+
+  .instrucciones { display: flex; gap: 8mm; align-items: center; border: 2px solid #0f1a2e; border-radius: 6px; padding: 5mm; margin: 6mm 0; }
+  .instrucciones img { width: 40mm; height: 40mm; }
+  .instrucciones ol { margin: 0; padding-left: 5mm; font-size: 10pt; line-height: 1.6; }
+  .instrucciones .url { font-family: 'Special Elite', monospace; font-size: 9pt; word-break: break-all; color: #333; }
+  .exp { font-family: 'Special Elite', monospace; font-size: 13pt; background: #fff3c4; padding: 0 6px; border: 1px dashed #b38b00; }
+
+  .aviso { background: #b3262e; color: #fff; text-align: center; font-weight: 800; letter-spacing: .12em; padding: 3mm; font-size: 11pt; border-radius: 4px; }
+
+  .firmas { display: flex; justify-content: space-between; margin-top: 10mm; font-size: 9pt; }
+  .firma { width: 45%; text-align: center; }
+  .firma .rubrica { font-family: 'Caveat', cursive; font-size: 22pt; height: 14mm; color: #1d3c8f; }
+  .firma .linea { border-top: 1px solid #333; padding-top: 2px; }
+
+  .sello {
+    position: absolute; right: 22mm; bottom: 50mm; transform: rotate(-14deg);
+    width: 40mm; height: 40mm; border-radius: 50%; border: 3px solid rgba(179,38,46,.75); color: rgba(179,38,46,.8);
+    display: grid; place-items: center; text-align: center; font-family: 'Special Elite', monospace; font-size: 8pt; line-height: 1.25;
+    box-shadow: 0 0 0 3px #fff inset, 0 0 0 4px rgba(179,38,46,.6) inset;
+  }
+  .sello b { font-size: 13pt; display: block; }
+  .pie { position: absolute; left: 18mm; right: 18mm; bottom: 9mm; font-size: 7pt; color: #777; border-top: 1px solid #ccc; padding-top: 2mm; display: flex; justify-content: space-between; }
+
+  .no-imprimir { max-width: 210mm; margin: 10mm auto 0; background: #fffbe6; padding: 10px 14px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="no-imprimir">
+  🖨️ Imprime esta página con <b>Ctrl+P / Cmd+P</b> → tamaño A4, márgenes "Ninguno", activar "Gráficos de fondo".
+  Antes, genera el QR con tu URL real: <code>node tools/generar-qr.mjs https://tu-url/</code>
+</div>
+
+<div class="hoja">
+  <div class="cabecera">
+    <div class="escudo">★</div>
+    <div class="org">
+      <h1>BRIGADA ESPECIAL DE OBJETOS SOSPECHOSOS</h1>
+      <div>B.E.O.S. · UNIDAD DE CUSTODIA DE EQUIPAJES NO IDENTIFICADOS</div>
+    </div>
+    <div class="ref">Expediente nº<br><b>NJ-1225</b><br>Registro de salida 0024/12</div>
+  </div>
+
+  <h2>CÉDULA DE NOTIFICACIÓN Y REQUERIMIENTO</h2>
+  <div class="subtitulo">Comunicación de carácter urgente y confidencial</div>
+
+  <table class="datos">
+    <tr><td>Destinataria</td><td class="maquina">Dña. Nuria</td></tr>
+    <tr><td>Persona detenida</td><td class="maquina">D. Jaime</td></tr>
+    <tr><td>Fecha de los hechos</td><td class="maquina">24 de diciembre, 21:47 h</td></tr>
+    <tr><td>Motivo de la detención</td><td class="maquina">Posesión de maletín sospechoso cerrado con candado de letras</td></tr>
+    <tr><td>Situación</td><td class="maquina">En dependencias policiales, a la espera de que se esclarezcan los hechos</td></tr>
+  </table>
+
+  <div class="texto">
+    <p>Por medio de la presente se le <b>NOTIFICA</b> que la persona arriba indicada ha sido detenida al ser sorprendida
+      en posesión de un maletín de procedencia desconocida, el cual permanece cerrado y bajo custodia de esta Brigada.</p>
+    <p>El detenido declara ser <b>inocente</b> y manifiesta, de forma reiterada, que <i>“solo Nuria sabrá abrirlo”</i>.
+      Agotadas las vías técnicas disponibles sin lograr su apertura, esta Brigada le <b>REQUIERE</b> para que colabore en la
+      investigación resolviendo las pruebas halladas, con el fin de abrir el maletín y acreditar la inocencia del detenido.</p>
+  </div>
+
+  <div class="instrucciones">
+    <img src="qr.svg" alt="Código QR de acceso">
+    <div>
+      <ol>
+        <li>Escanee el código QR con la cámara de su móvil.</li>
+        <li>Introduzca el número de expediente: <span class="exp">NJ-1225</span></li>
+        <li>Resuelva las 10 pruebas y abra el maletín.</li>
+      </ol>
+      <div class="url" id="url"></div>
+    </div>
+  </div>
+
+  <div class="aviso">NO ABRIR ANTES DEL 25 DE DICIEMBRE</div>
+
+  <div class="firmas">
+    <div class="firma"><div class="rubrica">El Comisario</div><div class="linea">El Comisario Jefe de la B.E.O.S.</div></div>
+    <div class="firma"><div class="rubrica"></div><div class="linea">Recibí: la destinataria</div></div>
+  </div>
+
+  <div class="sello"><div>B.E.O.S.<b>URGENTE</b>Custodia de<br>maletines</div></div>
+
+  <div class="pie"><span>B.E.O.S. — Documento de uso interno</span><span>Página 1 de 1</span></div>
+</div>
+<script src="url.js"></script>
+<script>document.getElementById('url').textContent = window.URL_APP ? 'o visite: ' + window.URL_APP : '';</script>
+</body>
+</html>
