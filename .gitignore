@@ -2,3 +2,4 @@ node_modules/
 # Guarda aquí los PDF originales de las entradas: nunca se suben
 entradas-originales/
 *.pdf
+expediente-web.zip
