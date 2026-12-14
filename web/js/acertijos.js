@@ -221,14 +221,20 @@
   // 4. Crucigrama → TELEFONO
   // ------------------------------------------------------------------
   const FILAS_CRUCI = [
-    { pista: 'Dulce navideño de almendra y miel', len: 6, clave: 0, hash: '16699343356d16966975730378c5fcc9f67d71b9b4a5a914373a23be336913d6' },
-    { pista: 'Lo que corona el árbol de Navidad', len: 8, clave: 0, hash: '9eac55bd95961bd7362bbda99e46a8d4efd1cc92557548d372e209b6b77d4869' },
-    { pista: 'Rey Mago de la barba blanca', len: 7, clave: 2, hash: '5f4bed6468fb778baa209833752ac1450cca6c2698278bc6fbe6c2fd62812b56' },
-    { pista: 'Rudolph lo es, y tiene la nariz roja', len: 4, clave: 1, hash: '7ed0ee94c737cc6cec8f9d009c24cca0e37ba43b43783515f3425254a486a0ba' },
-    { pista: 'Iluminan el cielo en Nochevieja (en plural)', len: 6, clave: 0, hash: 'f4d3d4ff43460fdcaa94a8fccec24646fb4495183e69d821ad1d78d5c396e26d' },
-    { pista: 'Lo que traen los Reyes a quien se porta mal', len: 6, clave: 4, hash: 'a59ae205acecc309f1378ebe6d2e617b4f6716d25817b4093586075958350e64' },
-    { pista: 'Estación del año que empieza en diciembre', len: 8, clave: 1, hash: 'd1a61e1fe684c830c965bbf33c14f6cc0ac5d3a5ae8f09a498be1f27bdc75030' },
-    { pista: 'Lo que se pone bajo el árbol', len: 6, clave: 5, hash: 'edd1742be2536460376c2842ac08318fb36486253dd88c8a1ddea25b8c955e6b' },
+    { pista: "Palabra que utilizo para ir al baño.", len: 10, clave: 7, hash: '5bda22f751c2299e04bdb97356eb2083e8b860af43aea54428792944f941c187' },
+    { pista: "Donde empezó todo, con techno y un buen bombo.", len: 5, clave: 3, hash: 'f5edee50fff8011e7f5949270d35ed43c25ab953cf1927501f093a2efab39c6b' },
+    { pista: "3.404 metros de roca y hielo en Huesca.", len: 5, clave: 2, hash: 'd021290dc437f7d30a667f547e58a83a49c854e3745a579afc4d7e3b3bb20641' },
+    { pista: "Castillo oscense que hizo de decorado en una película de Ridley Scott.", len: 6, clave: 0, hash: 'a0237e02735b2a436a3e98309cee3ac9faaf2c2a5e1da5f7f919e5a1a24bd120' },
+    { pista: "La ciudad de arriba, amurallada y Patrimonio de la Humanidad.", len: 8, clave: 6, hash: '7e1bca30ead3ad53da963da9c4f090a1843d4a666f99a0f134523faf86e6b774' },
+    { pista: "Donde nos volvimos a encontrar.", len: 6, clave: 1, hash: 'effc927fca2311b802b5b8de3d7111059850012c6e17246f34fd2251c51f03ce' },
+    { pista: "Primera película que vimos juntos, aunque no le hicimos ni caso.", len: 4, clave: 0, hash: '03939092055aaa793270760b7ce645ee8206eaf14bd76589af53e7d5efe0fff5' },
+    { pista: "No es un alga aunque lo parezca, y es la culpable de que el agua de Ibiza sea tan transparente.", len: 9, clave: 8, hash: 'c790b72dbff1dd45c156e34a22d5c2d4c12435947bad7c94c63878c301399fee' },
+    { pista: "Donde los de Huesca aprenden a esquiar antes que a andar.", len: 9, clave: 6, hash: '6711e054c1b5dd8f637e6fa32948f17538ccf6d70ae118f0488dbdcde21f94ec' },
+    { pista: "Diosa púnica que protege la isla de donde eres.", len: 5, clave: 4, hash: '71b6fda34d2e8849b21eae764e815573c49e4aa5ae2e8a9e67163cf5f23448e9' },
+    { pista: "Licor ibicenco de sobremesa, y no precisamente de una sola planta.", len: 7, clave: 1, hash: 'a089e9bdda20d6c26733bf6766d4e4da86b9deca7bbee55956002b61509fe892' },
+    { pista: "Teruel existe, y aquí es donde más cerca está del cielo.", len: 12, clave: 5, hash: 'd3eeb1ba6e1a81cc4603adc60e2fcd1b98464e0585121f9c663a1f202249242e' },
+    { pista: "Valle oscense que comparte parque nacional con Monte Perdido.", len: 6, clave: 5, hash: '9e225484f32abba18c277922f436dc92be4e68171d315092ee8c177e4be53f64' },
+    { pista: "Islote frente a Cala d'Hort que, según dicen, tiene un magnetismo especial.", len: 7, clave: 5, hash: 'bc5daac022eb80fd6c162c3c61321fed270ab3be577344977c1b109f049a99ca' },
   ];
 
   const crucigrama = {
@@ -270,7 +276,7 @@
           }
         };
         inputs.forEach((inp, i) => {
-          if (guardado[fi]) inp.value = guardado[fi][i] || '';
+          if (guardado[fi] && guardado[fi].length === fila.len) inp.value = guardado[fi][i] || '';
           inp.addEventListener('input', () => {
             inp.value = inp.value.slice(-1).toUpperCase();
             if (inp.value && inputs[i + 1]) inputs[i + 1].focus();
@@ -280,24 +286,24 @@
             if (e.key === 'Backspace' && !inp.value && inputs[i - 1]) inputs[i - 1].focus();
           });
         });
-        if (guardado[fi]) comprobar();
+        if (guardado[fi] && guardado[fi].length === fila.len) comprobar();
       });
 
       const lista = h('ol', { class: 'cruci-pistas' }, FILAS_CRUCI.map((f) => h('li', {}, `${f.pista} (${f.len})`)));
       el.append(h('div', { class: 'cruci-wrap' }, [tabla]), lista);
     },
-    pregunta: '¿Qué palabra forman las casillas rojas?',
-    placeholder: 'Palabra vertical',
-    hash: '6b708aa91b393b523a4ff82ca8e5c73e2283186c6e1a9e0a26548e9546268549',
+    pregunta: '¿Qué forman las casillas rojas?',
+    placeholder: 'Respuesta vertical',
+    hash: '546e7cda93df9ab6522c596a7aa62493bdc8b070897f27a739948fec42a2ac1e',
     pistas: [
-      'No hace falta escribir tildes. Si una palabra no se pone verde, revisa que tenga el número de letras indicado.',
-      'Soluciones de las más difíciles: 3 = MELCHOR, 5 = FUEGOS, 7 = INVIERNO.',
+      'No hace falta escribir tildes ni espacios: si la respuesta son dos palabras, escríbelas juntas. Si una palabra no se pone verde, revisa que tenga el número de letras indicado.',
+      'Algunas de las más difíciles: 5 = DALTVILA, 8 = POSIDONIA, 12 = VALDELINARES.',
     ],
     recompensa: {
       letra: 'N',
       texto:
-        'Jaime hizo una última llamada desde su viejo móvil antes de que lo detuvieran. ' +
-        'La operadora solo conserva <b>la secuencia de teclas que pulsó</b>.',
+        'Huella dactilar… ¡claro! La científica ha encontrado las <b>huellas de Jaime en un viejo móvil</b> escondido en el maletín. ' +
+        'Analizando las marcas del teclado han reconstruido <b>la secuencia de teclas que pulsó</b> en su último mensaje.',
     },
   };
 
