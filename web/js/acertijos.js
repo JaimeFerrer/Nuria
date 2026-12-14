@@ -312,12 +312,12 @@
   // ------------------------------------------------------------------
   // Teclado del móvil antiguo. huella = cuántas veces se pulsó (0 = limpia)
   const TECLAS = [
-    { num: '1', letras: '.,?!', huella: 0 }, { num: '2', letras: 'ABC', huella: 1 }, { num: '3', letras: 'DEF', huella: 3 },
-    { num: '4', letras: 'GHI', huella: 2 }, { num: '5', letras: 'JKL', huella: 2 }, { num: '6', letras: 'MNO', huella: 2 },
+    { num: '1', letras: '.,?!', huella: 0 }, { num: '2', letras: 'ABC', huella: 0 }, { num: '3', letras: 'DEF', huella: 3 },
+    { num: '4', letras: 'GHI', huella: 0 }, { num: '5', letras: 'JKL', huella: 2 }, { num: '6', letras: 'MNO', huella: 2 },
     { num: '7', letras: 'PQRS', huella: 3 }, { num: '8', letras: 'TUV', huella: 0 }, { num: '9', letras: 'WXYZ', huella: 0 },
     { num: '*', letras: '', huella: 0 }, { num: '0', letras: ' ', huella: 1 }, { num: '#', letras: '', huella: 0 },
   ];
-  const HASH_MENSAJE_MOVIL = 'a82bd21c942e1b14c35c234e796c26e2006282b723a8ce14162583d899b16c9d';
+  const HASH_MENSAJE_MOVIL = '2bf0124b95b85e69ec669f621539a591047ec92524729096004498697f475fe8'; // EL ESPEJO
 
   const movil = {
     titulo: 'La última llamada',
@@ -330,7 +330,7 @@
     render(el, ctx) {
       const pantalla = h('div', { class: 'movil-texto' }, '');
       const estadoPantalla = h('div', { class: 'movil-estado' }, 'MENSAJE SIN ENVIAR');
-      const patron = h('div', { class: 'movil-patron' }, '▢▢▢▢ ▢▢ ▢▢▢▢▢▢');
+      const patron = h('div', { class: 'movil-patron' }, '▢▢ ▢▢▢▢▢▢');
       let texto = '';
       let ultima = null;
       let pulsaciones = 0;
@@ -395,9 +395,9 @@
       const movilEl = h('div', { class: 'movil' }, [h('div', { class: 'movil-pantalla' }, [estadoPantalla, patron, pantalla]), teclado]);
       el.append(movilEl, h('p', { class: 'nota-pequena centro' }, '✱ borra la última letra · # borra todo'));
     },
-    pregunta: '¿Dónde te pide Jaime que mires?',
+    pregunta: '¿Qué escribió Jaime en el móvil?',
     placeholder: 'Respuesta',
-    // ESPEJO, EL ESPEJO o MIRA EL ESPEJO
+    // ESPEJO o EL ESPEJO (MIRA EL ESPEJO también vale)
     hash: [
       'd2760ee2c196461c69baa1e16380446d58519daa5b8e2ad999ce688a4a153ccb',
       '2bf0124b95b85e69ec669f621539a591047ec92524729096004498697f475fe8',
@@ -405,7 +405,7 @@
     ],
     pistas: [
       'Para escribir una letra se pulsaba su tecla varias veces: 2 = A, 22 = B, 222 = C… y el 0 era el espacio. Fíjate en qué teclas tienen huellas: las letras del mensaje solo pueden salir de ellas. Las huellas más marcadas son las que más se pulsaron.',
-      'La científica ha conseguido el registro completo de pulsaciones (los bloques de 4 son solo el formato del informe, ignóralos): 6444 7772 0335 5503 3777 7733 5666',
+      'La científica ha conseguido el registro completo de pulsaciones (los bloques de 4 son solo el formato del informe, ignóralos): 3355 5033 7777 7335 666',
     ],
     recompensa: {
       letra: 'E',
