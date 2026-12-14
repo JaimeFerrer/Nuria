@@ -143,8 +143,8 @@
   // ------------------------------------------------------------------
   // 3. Las luces del árbol (Morse) → MUERDAGO
   // ------------------------------------------------------------------
-  const MORSE = { M: '--', U: '..-', E: '.', R: '.-.', D: '-..', A: '.-', G: '--.', O: '---' };
-  const PALABRA_MORSE = 'MUERDAGO';
+  const MORSE = { A: '.-', L: '.-..', B: '-...', R: '.-.', I: '..', C: '-.-.', O: '---', Q: '--.-', U: '..-', E: '.' };
+  const PALABRA_MORSE = 'ALBARICOQUE';
 
   const morse = {
     titulo: 'Las luces del árbol',
@@ -166,7 +166,6 @@
         ]),
         h('div', { class: 'arbol-tronco' }),
       ]);
-      const registro = h('div', { class: 'registro-morse' }, '');
       const btn = h('button', { class: 'btn' }, '▶ Observar las luces');
       let reproduciendo = false;
 
@@ -174,7 +173,6 @@
         if (reproduciendo) return;
         reproduciendo = true;
         btn.disabled = true;
-        registro.textContent = '';
         const u = 260; // unidad en ms
         const espera = (ms) => new Promise((r) => setTimeout(r, ms));
         const encender = (on) => {
@@ -187,12 +185,10 @@
             const dur = codigo[si] === '.' ? u : u * 3;
             encender(true);
             try { tono(620, 0, dur / 1000, 'sine', 0.2); } catch (e) {}
-            registro.textContent += codigo[si] === '.' ? '·' : '—';
             await espera(dur);
             encender(false);
             await espera(u);
           }
-          registro.textContent += '   ';
           await espera(u * 2);
         }
         reproduciendo = false;
@@ -203,21 +199,20 @@
       el.append(
         h('div', { class: 'centro' }, [arbol]),
         h('div', { class: 'centro' }, [btn]),
-        h('p', { class: 'nota-pequena centro' }, 'Registro del agente de guardia:'),
-        registro
+        h('p', { class: 'nota-pequena centro' }, 'Consejo del agente de guardia: ten papel y boli a mano.')
       );
     },
     pregunta: '¿Qué palabra transmiten las luces?',
     placeholder: 'Palabra',
-    hash: '74ab719e67ed6392e6dfede2296b34677fc16560e5feb06fe7ae350bd85510ba',
+    hash: 'a095f5f837aae13c15d18bb6d9015c37cd36f7e913c922e37c188c5f1245cd20',
     pistas: [
       'Cortos y largos… es código Morse. Un punto (·) es un destello corto y una raya (—) uno largo.',
-      'Empieza así: — — es M, · · — es U, · es E… Busca una tabla de código Morse para el resto.',
+      'Esto es lo que apuntó el agente de guardia (cada grupo es una letra): ·—  ·—··  —···  ·—  ·—·  ··  —·—·  ———  ——·—  ··—  ·   Busca una tabla de código Morse para traducirlo.',
     ],
     recompensa: {
       letra: 'A',
       texto:
-        'Bajo el muérdago de la entrada de la comisaría apareció un <b>crucigrama a medio hacer</b>. ' +
+        '¿Albaricoque? En la despensa de la comisaría, detrás de un tarro de mermelada de albaricoque, apareció un <b>crucigrama a medio hacer</b>. ' +
         'Las casillas marcadas en rojo forman una palabra.',
     },
   };
@@ -237,7 +232,7 @@
   ];
 
   const crucigrama = {
-    titulo: 'El crucigrama del muérdago',
+    titulo: 'El crucigrama de la despensa',
     icono: '✏️',
     historia:
       'Rellena el crucigrama. Cuando una palabra sea correcta se pondrá en verde. ' +

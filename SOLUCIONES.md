@@ -7,8 +7,8 @@
 | — | Acceso | Número de expediente de la notificación impresa | `NJ-1225` | — |
 | 1 | La declaración del detenido | Acróstico (primera letra de cada frase) | **CORRECAMINOS** | C |
 | 2 | El reloj parado | Cifrado César; el reloj marca las 7 → desplazamiento 7 (`JAIME ES INOCENTE. LA CLAVE ES CASCABEL`) | **CASCABEL** | I |
-| 3 | Las luces del árbol | Código Morse con luces y sonido | **MUERDAGO** | A |
-| 4 | El crucigrama del muérdago | TURRON, ESTRELLA, MELCHOR, RENO, FUEGOS, CARBON, INVIERNO, REGALO → casillas rojas | **TELEFONO** | N |
+| 3 | Las luces del árbol | Código Morse con luces y sonido (·— ·—·· —··· ·— ·—· ·· —·—· ——— ——·— ··— ·) | **ALBARICOQUE** | A |
+| 4 | El crucigrama de la despensa | TURRON, ESTRELLA, MELCHOR, RENO, FUEGOS, CARBON, INVIERNO, REGALO → casillas rojas | **TELEFONO** | N |
 | 5 | La última llamada | Teclado de móvil antiguo (multitap): 33·7777·7·33·5·666 | **ESPEJO** | E |
 | 6 | El espejo del calabozo | Adivinanza escrita en espejo | **PIANO** | N |
 | 7 | La partitura del doble fondo | Notas Do-La-Fa-Mi → notación inglesa C-A-F-E | **CAFE** | C |
