@@ -14,9 +14,9 @@ window.CONFIG = {
 
   // ---- Textos de la brigada (cámbialos libremente) ----
   // Título grande de la pantalla de acceso
-  brigadaNombre: 'Brigada Especial de Objetos Sospechosos',
+  brigadaNombre: 'Policía Nacional',
   // Siglas: salen en la barra de arriba, en la pestaña del navegador y en las firmas
-  brigadaSiglas: 'B.E.O.S.',
+  brigadaSiglas: 'Policía Nacional',
   // Frase pequeña debajo del título
   brigadaSubtitulo: 'Sistema de colaboración ciudadana · Acceso restringido',
   // Quién firma los documentos
