@@ -10,7 +10,7 @@
 | 3 | Las luces del árbol | Código Morse con luces y sonido (·— ·—·· —··· ·— ·—· ·· —·—· ——— ——·— ··— ·) | **ALBARICOQUE** | A |
 | 4 | El crucigrama de la despensa | APROVECHAR, INPUT, ANETO, LOARRE, DALTVILA, FABRIK, DUNE, POSIDONIA, CANDANCHU, TANIT, HIERBAS, VALDELINARES, ORDESA, ESVEDRA → casillas rojas | **HUELLA DACTILAR** | N |
 | 5 | La última llamada | Móvil antiguo con huellas en las teclas pulsadas (3,5,6,7,0) y la forma ▢▢ ▢▢▢▢▢▢. Hay que escribir EL ESPEJO en el teclado (33 555 0 33 7777 7 33 5 666) o poner la respuesta | **ESPEJO** (o EL ESPEJO) | E |
-| 6 | El espejo del calabozo | Adivinanza escrita en espejo | **PIANO** | N |
+| 6 | El espejo del calabozo | Adivinanza en espejo, torcida y con letras borradas por el vaho: «Cinco cuerdas tengo y nadie me toca, en mí se posan pájaros sin alas: unos negros, otros blancos, y alguno con cola. Una clave me abre sin tener cerradura.» | **PENTAGRAMA** | N |
 | 7 | La partitura del doble fondo | Notas Do-La-Fa-Mi → notación inglesa C-A-F-E | **CAFE** | C |
 | 8 | El ticket de la cafetería | ☕=2, 🥐=5, 🍪=1, 🍩=2 (respetando el orden de operaciones) | **2512** | I |
 | 9 | La sopa de letras | Las 9 letras que sobran | **ORDENALAS** | O |

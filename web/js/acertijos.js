@@ -418,34 +418,48 @@
   // ------------------------------------------------------------------
   // 6. El espejo del calabozo (adivinanza escrita en espejo) → PIANO
   // ------------------------------------------------------------------
+  // Adivinanza del espejo: las letras de "borrar" (posiciones por línea) salen difuminadas por el vaho
+  const LINEAS_ESPEJO = [
+    { texto: 'Cinco cuerdas tengo y nadie me toca,', borrar: [1, 4, 8, 12, 17, 22, 27, 31] },
+    { texto: 'en mí se posan pájaros sin alas:', borrar: [0, 6, 9, 13, 16, 21, 25, 29] },
+    { texto: 'unos negros, otros blancos, y alguno con cola.', borrar: [2, 6, 10, 14, 19, 24, 30, 34, 38, 43] },
+    { texto: 'Una clave me abre sin tener cerradura.', borrar: [1, 5, 8, 12, 15, 19, 24, 29, 33] },
+    { texto: '¿Qué soy?', borrar: [2, 6], firma: true },
+  ];
+
   const espejo = {
     titulo: 'El espejo del calabozo',
     icono: '🪞',
-    historia: 'Esto es lo que se ve en el espejo de la celda de Jaime. Es una adivinanza.',
+    historia:
+      'Esto es lo que se ve en el espejo de la celda de Jaime, desde fuera. Lo escribió con el dedo cuando el espejo estaba empañado, ' +
+      'pero el vaho se ha ido y <b>algunas letras casi han desaparecido</b>. Es una adivinanza.',
     render(el) {
-      el.append(
-        h('div', { class: 'espejo' }, [
-          h('div', { class: 'espejo-texto' }, [
-            h('p', {}, 'Tengo teclas y no abro puertas,'),
-            h('p', {}, 'soy blanco y negro sin ser cebra,'),
-            h('p', {}, 'tengo cola y no soy cometa,'),
-            h('p', {}, 'y si me tocas bien, canto sin boca.'),
-            h('p', { class: 'firma-espejo' }, '¿Quién soy?'),
-          ]),
-        ])
-      );
+      const texto = h('div', { class: 'espejo-texto' });
+      LINEAS_ESPEJO.forEach((linea) => {
+        const p = h('p', { class: linea.firma ? 'firma-espejo' : '' });
+        [...linea.texto].forEach((c, k) => {
+          p.append(linea.borrar.includes(k) && c.trim() ? h('span', { class: 'borrada' }, c) : c);
+        });
+        texto.append(p);
+      });
+      el.append(h('div', { class: 'espejo empanado' }, [texto]));
     },
     pregunta: '¿Cuál es la respuesta a la adivinanza?',
     placeholder: 'Respuesta',
-    hash: '3f7bb81f3d1db094875c6d0e42d2b35d2c007d24c7d1648de3171a4899f1529b',
+    // PENTAGRAMA, UN PENTAGRAMA o EL PENTAGRAMA
+    hash: [
+      'da1339af635f7b1ef86430ddb24dc8f2c5044a7e6c6d688ff3f53dde05dd1f1b',
+      '15069b52d4ccf2e3fcafeebbc98ad38e963901a39a936424fa28030bca3aa805',
+      '691a95e909ce3ce4c3fba60da4b3a5c814ad3363560775bcfb597371bbf5f322',
+    ],
     pistas: [
-      'Si no consigues leerlo, prueba a ponerte delante de un espejo de verdad con el móvil, o haz una captura y voltéala.',
-      'Es un instrumento musical. Algunos de ellos son "de cola".',
+      'Está escrito al revés: ponte delante de un espejo de verdad con el móvil, o haz una captura y voltéala. Las letras borrosas tendrás que deducirlas por el sentido de la frase.',
+      'Tiene que ver con la música. Las "cinco cuerdas" son líneas, los "pájaros" que se posan en ellas son notas (negras, blancas, corcheas…) y la clave es la de sol.',
     ],
     recompensa: {
       letra: 'N',
       texto:
-        'En el doble fondo del maletín había una <b>partitura</b> con cuatro notas. ' +
+        'Un pentagrama… ¡En el doble fondo del maletín había una <b>partitura</b> con cuatro notas! ' +
         'Un detalle: los ingleses no llaman a las notas Do, Re, Mi… sino que usan <b>letras</b>: ' +
         'La = A, Si = B, Do = C, Re = D, Mi = E, Fa = F, Sol = G.',
     },

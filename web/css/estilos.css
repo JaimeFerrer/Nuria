@@ -281,6 +281,12 @@ b { color: var(--oro); }
 .espejo-texto { transform: scaleX(-1); color: #3a4655; font-family: 'Caveat', cursive; font-size: 1.6rem; line-height: 1.25; text-align: center; opacity: .85; }
 .espejo-texto p { margin: 0 0 4px; }
 .firma-espejo { margin-top: 10px !important; font-weight: 700; }
+.espejo.empanado { transform: rotate(-3deg); background:
+  radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.55), transparent 55%),
+  radial-gradient(ellipse at 75% 80%, rgba(255,255,255,.4), transparent 50%),
+  linear-gradient(135deg, #c3ccd7 0%, #e9eef4 40%, #aeb9c6 100%); }
+.espejo.empanado .espejo-texto { opacity: .78; }
+.borrada { filter: blur(2.1px); opacity: .7; }
 
 /* pentagrama + piano */
 .pentagrama { width: 100%; height: auto; display: block; }
