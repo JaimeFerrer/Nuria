@@ -215,6 +215,12 @@
         estado.extra[i] = v;
         guardar();
       },
+      // permite que un acertijo se dé por resuelto desde dentro (p. ej. el móvil)
+      resolver: () => {
+        if (!resuelto(i)) estado.resueltos.push(i);
+        guardar();
+        celebrar(a, i);
+      },
     };
 
     const volver = h('button', { class: 'enlace volver', type: 'button' }, '‹ Volver a las pruebas');

@@ -310,22 +310,90 @@
   // ------------------------------------------------------------------
   // 5. El móvil antiguo (multitap) → ESPEJO
   // ------------------------------------------------------------------
+  // Teclado del móvil antiguo. huella = cuántas veces se pulsó (0 = limpia)
+  const TECLAS = [
+    { num: '1', letras: '.,?!', huella: 0 }, { num: '2', letras: 'ABC', huella: 1 }, { num: '3', letras: 'DEF', huella: 3 },
+    { num: '4', letras: 'GHI', huella: 2 }, { num: '5', letras: 'JKL', huella: 2 }, { num: '6', letras: 'MNO', huella: 2 },
+    { num: '7', letras: 'PQRS', huella: 3 }, { num: '8', letras: 'TUV', huella: 0 }, { num: '9', letras: 'WXYZ', huella: 0 },
+    { num: '*', letras: '', huella: 0 }, { num: '0', letras: ' ', huella: 1 }, { num: '#', letras: '', huella: 0 },
+  ];
+  const HASH_MENSAJE_MOVIL = 'a82bd21c942e1b14c35c234e796c26e2006282b723a8ce14162583d899b16c9d';
+
   const movil = {
     titulo: 'La última llamada',
     icono: '📱',
     historia:
-      'A partir de las huellas del teclado y de la memoria del viejo móvil de Jaime (uno de los de antes, de teclas), ' +
-      'la científica ha recuperado <b>todas las teclas que pulsó</b> en su último mensaje antes de ser detenido. ' +
-      'El técnico lo ha impreso tal cual sale del sistema.',
-    render(el) {
-      el.append(
-        h('div', { class: 'documento' }, [
-          h('div', { class: 'doc-cabecera' }, 'INFORME PERICIAL · Registro de pulsaciones · 24/12, 21:47 h'),
-          h('p', { class: 'nota-pequena' }, 'Formato de salida: bloques de 4 dígitos'),
-          h('p', { class: 'cifrado grande registro-bloques' }, '6444 7772 0335 5503 3777 7733 5666'),
-          h('p', { class: 'nota-pequena' }, 'Fin del registro. Mensaje no enviado.'),
-        ])
-      );
+      'Este es el viejo móvil de Jaime (uno de los de antes, de teclas). Dejó un <b>mensaje a medio escribir</b> que no llegó a enviar, ' +
+      'y la memoria está dañada: solo se sabe cuántas letras tiene cada palabra. ' +
+      'La científica ha revelado las <b>huellas dactilares</b> del teclado: cuanto más marcada está una huella, más veces se pulsó esa tecla. ' +
+      'Prueba a escribir el mensaje: si aciertas, el móvil lo reconocerá.',
+    render(el, ctx) {
+      const pantalla = h('div', { class: 'movil-texto' }, '');
+      const estadoPantalla = h('div', { class: 'movil-estado' }, 'MENSAJE SIN ENVIAR');
+      const patron = h('div', { class: 'movil-patron' }, '▢▢▢▢ ▢▢ ▢▢▢▢▢▢');
+      let texto = '';
+      let ultima = null;
+      let pulsaciones = 0;
+      let temporizador = null;
+      let resuelto = false;
+
+      const pintar = (provisional = '') => {
+        pantalla.textContent = (texto + provisional) || ' ';
+      };
+      const comprobarMensaje = async () => {
+        if (resuelto) return;
+        if (await ctx.comprobar(texto, HASH_MENSAJE_MOVIL)) {
+          resuelto = true;
+          estadoPantalla.textContent = '✔ MENSAJE RECUPERADO';
+          movilEl.classList.add('acierto');
+          setTimeout(() => ctx.resolver(), 1200);
+        }
+      };
+      const confirmar = () => {
+        if (ultima) {
+          const t = TECLAS.find((x) => x.num === ultima);
+          if (t.letras) texto += t.letras[(pulsaciones - 1) % t.letras.length];
+        }
+        ultima = null;
+        pulsaciones = 0;
+        pintar();
+        comprobarMensaje();
+      };
+
+      const teclado = h('div', { class: 'movil-teclado' });
+      TECLAS.forEach((t) => {
+        const etiqueta = t.num === '*' ? 'borrar' : t.num === '#' ? 'limpiar' : t.num === '0' ? '␣' : t.letras;
+        const b = h('button', { class: 'movil-tecla' + (t.huella ? ` huella huella-${t.huella}` : ''), type: 'button', style: `--giro:${(t.num.charCodeAt(0) * 37) % 360}deg` }, [
+          h('span', { class: 'num' }, t.num),
+          h('span', { class: 'letras' }, etiqueta),
+        ]);
+        b.addEventListener('click', () => {
+          if (resuelto) return;
+          if (t.num === '*') {
+            confirmar();
+            texto = texto.slice(0, -1);
+            return pintar();
+          }
+          if (t.num === '#') {
+            clearTimeout(temporizador);
+            ultima = null;
+            pulsaciones = 0;
+            texto = '';
+            return pintar();
+          }
+          if (ultima !== t.num) confirmar();
+          ultima = t.num;
+          pulsaciones++;
+          clearTimeout(temporizador);
+          pintar(t.letras[(pulsaciones - 1) % t.letras.length]);
+          temporizador = setTimeout(confirmar, 1000);
+        });
+        teclado.append(b);
+      });
+      pintar();
+
+      const movilEl = h('div', { class: 'movil' }, [h('div', { class: 'movil-pantalla' }, [estadoPantalla, patron, pantalla]), teclado]);
+      el.append(movilEl, h('p', { class: 'nota-pequena centro' }, '✱ borra la última letra · # borra todo'));
     },
     pregunta: '¿Dónde te pide Jaime que mires?',
     placeholder: 'Respuesta',
@@ -336,8 +404,8 @@
       'a82bd21c942e1b14c35c234e796c26e2006282b723a8ce14162583d899b16c9d',
     ],
     pistas: [
-      'En los móviles antiguos cada tecla tenía varias letras (2 = ABC, 3 = DEF, 4 = GHI, 5 = JKL, 6 = MNO, 7 = PQRS, 8 = TUV, 9 = WXYZ) y el 0 era el espacio. Para escribir una letra pulsabas su tecla varias veces: 2 = A, 22 = B, 222 = C…',
-      'Los bloques de 4 son solo el formato del informe: ignóralos y lee todos los números seguidos. Empieza así: 6 = M, 444 = I… y el mensaje tiene tres palabras.',
+      'Para escribir una letra se pulsaba su tecla varias veces: 2 = A, 22 = B, 222 = C… y el 0 era el espacio. Fíjate en qué teclas tienen huellas: las letras del mensaje solo pueden salir de ellas. Las huellas más marcadas son las que más se pulsaron.',
+      'La científica ha conseguido el registro completo de pulsaciones (los bloques de 4 son solo el formato del informe, ignóralos): 6444 7772 0335 5503 3777 7733 5666',
     ],
     recompensa: {
       letra: 'E',
