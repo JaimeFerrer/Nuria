@@ -148,7 +148,7 @@
         h('div', { class: 'documento maquina' }, [
           h('div', { class: 'doc-cabecera' }, 'COMUNICACIÓN URGENTE — CONFIDENCIAL'),
           h('p', {}, `Estimada ${C.investigadora}:`),
-          h('p', { html: `El pasado 24 de diciembre, <b>${C.detenido}</b> fue detenido en posesión de un <b>maletín sospechoso</b> cerrado con un candado de letras. Él asegura que es inocente y que el maletín no es suyo.` }),
+          h('p', { html: `El pasado 24 de diciembre, <b>${C.detenido}</b> fue detenido en posesión de un <b>maletín sospechoso</b> cerrado con un candado de letras. El detenido reconoce que el maletín es suyo, aunque asegura que su contenido no supone ninguna amenaza para la seguridad nacional. Sin embargo, se niega a revelar qué hay en su interior.` }),
           h('p', { html: 'Nuestros expertos llevan horas intentando abrirlo sin éxito. Sin embargo, el detenido insiste en que <b>solo tú</b> serás capaz de seguir las pistas que ha ido dejando.' }),
           h('p', { html: 'El caso consta de <b>10 pruebas</b>. Cada prueba resuelta te dará una <b>letra del candado</b> y la pista para continuar. Si te atascas, cada prueba tiene ayudas, pero el comisario lleva la cuenta.' }),
           h('p', {}, 'Abre el maletín y demuestra su inocencia. El tiempo corre: la cena de Navidad se enfría.'),

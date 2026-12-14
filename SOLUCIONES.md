@@ -5,7 +5,7 @@
 | # | Prueba | Mecánica | Respuesta | Letra que da |
 |---|--------|----------|-----------|--------------|
 | — | Acceso | Número de expediente de la notificación impresa | `NJ-1225` | — |
-| 1 | La declaración del detenido | Acróstico (primera letra de cada frase) | **RELOJ** | C |
+| 1 | La declaración del detenido | Acróstico (primera letra de cada frase) | **CORRECAMINOS** | C |
 | 2 | El reloj parado | Cifrado César; el reloj marca las 7 → desplazamiento 7 (`JAIME ES INOCENTE. LA CLAVE ES CASCABEL`) | **CASCABEL** | I |
 | 3 | Las luces del árbol | Código Morse con luces y sonido | **MUERDAGO** | A |
 | 4 | El crucigrama del muérdago | TURRON, ESTRELLA, MELCHOR, RENO, FUEGOS, CARBON, INVIERNO, REGALO → casillas rojas | **TELEFONO** | N |

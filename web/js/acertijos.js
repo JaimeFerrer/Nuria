@@ -44,27 +44,35 @@
       el.append(
         h('div', { class: 'documento maquina' }, [
           h('div', { class: 'doc-cabecera' }, 'DILIGENCIA DE DECLARACIÓN — Folio 1/1'),
-          h('p', {}, 'Repito que yo no sé nada de ese maletín, señor agente.'),
-          h('p', {}, 'Estaba comprando el regalo de Navidad de mi novia cuando un señor con bigote me lo dejó en las manos y salió corriendo.'),
-          h('p', {}, 'Les juro que lo único que quería era volver a casa a tiempo para la cena.'),
-          h('p', {}, 'Oigan, ¿de verdad no ven que tengo cara de buena persona?'),
-          h('p', {}, 'Jamás he robado nada, salvo algún que otro trozo de turrón.'),
+          h('p', {}, 'Cuántas veces tengo que decirlo: el maletín es mío y no lleva nada raro.'),
+          h('p', {}, 'Ojo, que el polvo blanco es harina, estoy aprendiendo a hacer bizcochos.'),
+          h('p', {}, 'Revisen lo que quieran, el tic-tac es mi despertador, sin él llego tarde a todo.'),
+          h('p', {}, 'Repito que esos cables son cargadores de móvil, soy una persona muy precavida.'),
+          h('p', {}, 'Esas pastillas son caramelos de menta, pueden probar uno si quieren.'),
+          h('p', {}, 'Comprendo que el perro policía se pusiera nervioso, el maletín huele a vainilla.'),
+          h('p', {}, 'Además, mi madre me metió un táper de lentejas, y eso sí que es un arma de destrucción masiva.'),
+          h('p', {}, 'Me niego a decir la contraseña delante de ustedes, se reirían de mí.'),
+          h('p', {}, 'Insisto, solo hay una persona en el mundo que puede abrirlo.'),
+          h('p', {}, 'No me pregunten cómo, pero ella siempre sabe lo que estoy pensando.'),
+          h('p', {}, 'Ojalá pudiera llamarla, seguro que llega aquí antes de que acabe esta declaración.'),
+          h('p', {}, 'Si la ven, díganle que la quiero y que me traiga algo de cenar.'),
           h('div', { class: 'doc-firma' }, 'Fdo.: el detenido'),
         ])
       );
     },
-    pregunta: '¿Qué objeto del maletín intenta señalar Jaime?',
+    pregunta: '¿Qué palabra esconde la declaración de Jaime?',
     placeholder: 'Escribe una palabra',
-    hash: 'ee598d906517b705e38b06f636b785fa0a8fdee2bbcd294c27b45d4a1bb564ea',
+    hash: 'f10e006780bde8632a8e513aef44cf247bc37597fa7d84275741e2505597bbb1',
     pistas: [
       'No te fijes en lo que dice, sino en cómo lo dice. Mira el principio de cada frase.',
-      'Lee solo la primera letra de cada frase, de arriba abajo.',
+      'Lee solo la primera letra de cada frase, de arriba abajo. Es una palabra de 12 letras: un personaje de dibujos muy rápido.',
     ],
     recompensa: {
       letra: 'C',
       texto:
-        'Efectivamente: dentro del maletín hay un <b>reloj de bolsillo</b> parado. ' +
-        'Los de la científica dicen que <b>la hora en la que se detuvo es la clave</b> de un mensaje cifrado que también apareció en el maletín.',
+        '¡Bip, bip! Así que Jaime quería salir corriendo de aquí… Mientras tanto, la científica ha revisado ese ' +
+        '<b>despertador del tic-tac</b> que mencionaba: <b>está parado</b>, y pegada debajo había una nota cifrada. ' +
+        'Según los expertos, <b>la hora en la que se detuvo es la clave</b> para descifrarla.',
     },
   };
 
@@ -114,7 +122,7 @@
     titulo: 'El reloj parado',
     icono: '🕰️',
     historia:
-      'Junto al reloj había una nota con un texto sin sentido. Un agente veterano comentó que ' +
+      'Este es el despertador de Jaime, parado, y la nota que había pegada debajo. Un agente veterano comentó que ' +
       '<b>un emperador romano ya usaba este truco</b> para que nadie leyera sus cartas.',
     render(el) {
       el.append(
