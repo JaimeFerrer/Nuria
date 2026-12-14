@@ -37,11 +37,24 @@
     window.scrollTo(0, 0);
   }
 
+  // Logo de la brigada: imagen de CONFIG.logo o, si no hay, una estrella
+  function logo(tag, clase) {
+    if (!C.logo) return h(tag, { class: clase }, '★');
+    const el = h(tag, { class: clase + ' con-imagen' });
+    const img = h('img', { src: C.logo, alt: 'Logo de la brigada' });
+    img.addEventListener('error', () => {
+      el.classList.remove('con-imagen');
+      el.textContent = '★';
+    });
+    el.append(img);
+    return el;
+  }
+
   function barraSuperior() {
     const n = estado.resueltos.length;
     return h('header', { class: 'barra' }, [
       h('div', { class: 'barra-titulo' }, [
-        h('span', { class: 'placa' }, '★'),
+        logo('span', 'placa'),
         h('div', {}, [h('div', { class: 'barra-org' }, 'B.E.O.S.'), h('div', { class: 'barra-exp' }, `Expediente ${C.expediente}`)]),
       ]),
       h('div', { class: 'barra-progreso' }, `${n}/10`),
@@ -102,7 +115,7 @@
     app.append(
       cinta('NO PASAR'),
       h('main', { class: 'login' }, [
-        h('div', { class: 'escudo' }, '★'),
+        logo('div', 'escudo'),
         h('h1', {}, 'Brigada Especial de Objetos Sospechosos'),
         h('p', { class: 'sub' }, 'Sistema de colaboración ciudadana · Acceso restringido'),
         h('div', { class: 'tarjeta' }, [

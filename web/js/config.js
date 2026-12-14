@@ -12,6 +12,11 @@ window.CONFIG = {
   expediente: 'NJ-1225',
   expedienteHash: 'd65a0dda0be16d46960084cc608769bdb361213da46788121f47e6e48c0be95b',
 
+  // Logo de la brigada (pantalla de acceso y barra superior).
+  // Pon tu imagen en la carpeta web/img/ y escribe aquí su nombre, p. ej. 'img/logo.png'.
+  // Mejor PNG con fondo transparente y forma cuadrada. Déjalo en '' para usar la estrella.
+  logo: 'img/logo.png',
+
   // Nombre del espectáculo (se muestra al final, al abrir el maletín)
   espectaculo: 'Ilustres Ignorantes',
 
