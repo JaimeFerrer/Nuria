@@ -3,6 +3,7 @@
   const C = window.CONFIG;
   const A = window.ACERTIJOS;
   const app = document.getElementById('app');
+  document.title = `${C.brigadaSiglas} · Expediente`;
   const CLAVE_ESTADO = 'expediente-maletin-v1';
 
   // ------------------------------------------------------------------
@@ -55,7 +56,7 @@
     return h('header', { class: 'barra' }, [
       h('div', { class: 'barra-titulo' }, [
         logo('span', 'placa'),
-        h('div', {}, [h('div', { class: 'barra-org' }, 'B.E.O.S.'), h('div', { class: 'barra-exp' }, `Expediente ${C.expediente}`)]),
+        h('div', {}, [h('div', { class: 'barra-org' }, C.brigadaSiglas), h('div', { class: 'barra-exp' }, `Expediente ${C.expediente}`)]),
       ]),
       h('div', { class: 'barra-progreso' }, `${n}/10`),
     ]);
@@ -116,8 +117,8 @@
       cinta('NO PASAR'),
       h('main', { class: 'login' }, [
         logo('div', 'escudo'),
-        h('h1', {}, 'Brigada Especial de Objetos Sospechosos'),
-        h('p', { class: 'sub' }, 'Sistema de colaboración ciudadana · Acceso restringido'),
+        h('h1', {}, C.brigadaNombre),
+        h('p', { class: 'sub' }, C.brigadaSubtitulo),
         h('div', { class: 'tarjeta' }, [
           h('label', { class: 'etiqueta' }, 'Número de expediente'),
           input,
@@ -151,7 +152,7 @@
           h('p', { html: 'Nuestros expertos llevan horas intentando abrirlo sin éxito. Sin embargo, el detenido insiste en que <b>solo tú</b> serás capaz de seguir las pistas que ha ido dejando.' }),
           h('p', { html: 'El caso consta de <b>10 pruebas</b>. Cada prueba resuelta te dará una <b>letra del candado</b> y la pista para continuar. Si te atascas, cada prueba tiene ayudas, pero el comisario lleva la cuenta.' }),
           h('p', {}, 'Abre el maletín y demuestra su inocencia. El tiempo corre: la cena de Navidad se enfría.'),
-          h('div', { class: 'doc-firma' }, 'El Comisario Jefe de la B.E.O.S.'),
+          h('div', { class: 'doc-firma' }, C.firmaComisario),
           h('div', { class: 'sello' }, ['URGENTE', h('br'), '24·12']),
         ]),
         btn,
@@ -421,7 +422,7 @@
           h('div', { class: 'doc-cabecera' }, 'RESOLUCIÓN DEL CASO'),
           h('p', { html: `Gracias a la colaboración de <b>${C.investigadora}</b>, el maletín ha sido abierto y se ha comprobado la <b>inocencia</b> de ${C.detenido}. Queda en libertad sin cargos con efecto inmediato.` }),
           h('p', { html: `Contenido del maletín: <b>entradas para ${C.espectaculo}</b>.` }),
-          h('div', { class: 'doc-firma' }, 'El Comisario Jefe de la B.E.O.S.'),
+          h('div', { class: 'doc-firma' }, C.firmaComisario),
         ]),
         h('div', { class: 'carta' }, [
           ...C.mensajeFinal.split('\n').map((l) => h('p', {}, l)),

@@ -12,6 +12,16 @@ window.CONFIG = {
   expediente: 'NJ-1225',
   expedienteHash: 'd65a0dda0be16d46960084cc608769bdb361213da46788121f47e6e48c0be95b',
 
+  // ---- Textos de la brigada (cámbialos libremente) ----
+  // Título grande de la pantalla de acceso
+  brigadaNombre: 'Brigada Especial de Objetos Sospechosos',
+  // Siglas: salen en la barra de arriba, en la pestaña del navegador y en las firmas
+  brigadaSiglas: 'B.E.O.S.',
+  // Frase pequeña debajo del título
+  brigadaSubtitulo: 'Sistema de colaboración ciudadana · Acceso restringido',
+  // Quién firma los documentos
+  firmaComisario: 'El Comisario Jefe de la B.E.O.S.',
+
   // Logo de la brigada (pantalla de acceso y barra superior).
   // Pon tu imagen en la carpeta web/img/ y escribe aquí su nombre, p. ej. 'img/logo.png'.
   // Mejor PNG con fondo transparente y forma cuadrada. Déjalo en '' para usar la estrella.
