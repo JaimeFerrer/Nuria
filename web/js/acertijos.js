@@ -310,77 +310,34 @@
   // ------------------------------------------------------------------
   // 5. El móvil antiguo (multitap) → ESPEJO
   // ------------------------------------------------------------------
-  const TECLAS = [
-    ['1', '.,?!'], ['2', 'ABC'], ['3', 'DEF'],
-    ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
-    ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'],
-    ['*', ''], ['0', ' '], ['#', ''],
-  ];
-
   const movil = {
     titulo: 'La última llamada',
     icono: '📱',
     historia:
-      'Este es el registro de teclas del móvil de Jaime (uno de los de antes, sin pantalla táctil). ' +
-      'Puedes probar el teclado: funciona igual que el suyo.',
+      'A partir de las huellas del teclado y de la memoria del viejo móvil de Jaime (uno de los de antes, de teclas), ' +
+      'la científica ha recuperado <b>todas las teclas que pulsó</b> en su último mensaje antes de ser detenido. ' +
+      'El técnico lo ha impreso tal cual sale del sistema.',
     render(el) {
-      const pantalla = h('div', { class: 'movil-pantalla' }, '');
-      let texto = '';
-      let ultima = null;
-      let pulsaciones = 0;
-      let temporizador = null;
-      const pintar = (provisional = '') => {
-        pantalla.textContent = texto + provisional;
-        if (!texto && !provisional) pantalla.textContent = ' ';
-      };
-      const confirmar = () => {
-        if (ultima) {
-          const letras = TECLAS.find((t) => t[0] === ultima)[1];
-          if (letras) texto += letras[(pulsaciones - 1) % letras.length];
-        }
-        ultima = null;
-        pulsaciones = 0;
-        pintar();
-      };
-      const teclado = h('div', { class: 'movil-teclado' });
-      TECLAS.forEach(([num, letras]) => {
-        const b = h('button', { class: 'movil-tecla', type: 'button' }, [
-          h('span', { class: 'num' }, num),
-          h('span', { class: 'letras' }, letras.trim() || (num === '*' ? 'borrar' : num === '#' ? '' : '␣')),
-        ]);
-        b.addEventListener('click', () => {
-          if (num === '*') {
-            confirmar();
-            texto = texto.slice(0, -1);
-            pintar();
-            return;
-          }
-          if (!letras) return;
-          if (ultima !== num) confirmar();
-          ultima = num;
-          pulsaciones++;
-          clearTimeout(temporizador);
-          pintar(letras[(pulsaciones - 1) % letras.length]);
-          temporizador = setTimeout(confirmar, 1000);
-        });
-        teclado.append(b);
-      });
-      pintar();
-
       el.append(
         h('div', { class: 'documento' }, [
-          h('div', { class: 'doc-cabecera' }, 'Registro de pulsaciones — 24/12, 21:47 h'),
-          h('p', { class: 'cifrado grande' }, '33 · 7777 · 7 · 33 · 5 · 666'),
-        ]),
-        h('div', { class: 'movil' }, [pantalla, teclado])
+          h('div', { class: 'doc-cabecera' }, 'INFORME PERICIAL · Registro de pulsaciones · 24/12, 21:47 h'),
+          h('p', { class: 'nota-pequena' }, 'Formato de salida: bloques de 4 dígitos'),
+          h('p', { class: 'cifrado grande registro-bloques' }, '6444 7772 0335 5503 3777 7733 5666'),
+          h('p', { class: 'nota-pequena' }, 'Fin del registro. Mensaje no enviado.'),
+        ])
       );
     },
-    pregunta: '¿Qué palabra escribió Jaime?',
-    placeholder: 'Palabra',
-    hash: 'd2760ee2c196461c69baa1e16380446d58519daa5b8e2ad999ce688a4a153ccb',
+    pregunta: '¿Dónde te pide Jaime que mires?',
+    placeholder: 'Respuesta',
+    // ESPEJO, EL ESPEJO o MIRA EL ESPEJO
+    hash: [
+      'd2760ee2c196461c69baa1e16380446d58519daa5b8e2ad999ce688a4a153ccb',
+      '2bf0124b95b85e69ec669f621539a591047ec92524729096004498697f475fe8',
+      'a82bd21c942e1b14c35c234e796c26e2006282b723a8ce14162583d899b16c9d',
+    ],
     pistas: [
-      'En los móviles antiguos, para escribir una letra pulsabas su tecla varias veces: 2 = A, 22 = B, 222 = C…',
-      '33 es la segunda letra de la tecla 3, es decir, E. 7777 es la cuarta letra de la tecla 7…',
+      'En los móviles antiguos cada tecla tenía varias letras (2 = ABC, 3 = DEF, 4 = GHI, 5 = JKL, 6 = MNO, 7 = PQRS, 8 = TUV, 9 = WXYZ) y el 0 era el espacio. Para escribir una letra pulsabas su tecla varias veces: 2 = A, 22 = B, 222 = C…',
+      'Los bloques de 4 son solo el formato del informe: ignóralos y lee todos los números seguidos. Empieza así: 6 = M, 444 = I… y el mensaje tiene tres palabras.',
     ],
     recompensa: {
       letra: 'E',

@@ -143,6 +143,7 @@ b { color: var(--oro); }
 }
 .cifrado { font-family: 'Special Elite', monospace; font-size: 1.25rem; letter-spacing: .12em; text-align: center; word-break: break-word; }
 .cifrado.grande { font-size: 1.4rem; }
+.registro-bloques { word-spacing: .35em; line-height: 1.8; margin: 14px 0 !important; }
 .papel { background: #fffdf6; color: #222; border-radius: 6px; padding: 10px 12px; margin: 12px 0; box-shadow: 0 6px 18px rgba(0,0,0,.3); }
 
 .titulo-seccion { margin: 6px 0 12px; }

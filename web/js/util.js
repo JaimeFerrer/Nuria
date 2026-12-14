@@ -30,10 +30,12 @@
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
   }
 
+  // hash puede ser uno solo o una lista de respuestas válidas
   async function comprobar(respuesta, hash) {
     const n = normalizar(respuesta);
     if (!n) return false;
-    return (await sha256hex(SAL + n)) === hash;
+    const calculado = await sha256hex(SAL + n);
+    return Array.isArray(hash) ? hash.includes(calculado) : calculado === hash;
   }
 
   function b64aBytes(b64) {
