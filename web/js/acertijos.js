@@ -44,18 +44,7 @@
       el.append(
         h('div', { class: 'documento maquina' }, [
           h('div', { class: 'doc-cabecera' }, 'DILIGENCIA DE DECLARACIÓN — Folio 1/1'),
-          h('p', {}, 'Cuántas veces tengo que decirlo: el maletín es mío y no lleva nada raro.'),
-          h('p', {}, 'Ojo, que el polvo blanco es harina, estoy aprendiendo a hacer bizcochos.'),
-          h('p', {}, 'Revisen lo que quieran, el tic-tac es mi despertador, sin él llego tarde a todo.'),
-          h('p', {}, 'Repito que esos cables son cargadores de móvil, soy una persona muy precavida.'),
-          h('p', {}, 'Esas pastillas son caramelos de menta, pueden probar uno si quieren.'),
-          h('p', {}, 'Comprendo que el perro policía se pusiera nervioso, el maletín huele a vainilla.'),
-          h('p', {}, 'Además, mi madre me metió un táper de lentejas, y eso sí que es un arma de destrucción masiva.'),
-          h('p', {}, 'Me niego a decir la contraseña delante de ustedes, se reirían de mí.'),
-          h('p', {}, 'Insisto, solo hay una persona en el mundo que puede abrirlo.'),
-          h('p', {}, 'No me pregunten cómo, pero ella siempre sabe lo que estoy pensando.'),
-          h('p', {}, 'Ojalá pudiera llamarla, seguro que llega aquí antes de que acabe esta declaración.'),
-          h('p', {}, 'Si la ven, díganle que la quiero y que me traiga algo de cenar.'),
+          h('p', { class: 'declaracion' }, 'Cuántas veces tengo que decirlo: el maletín es mío y no lleva nada raro. Ojo, que el polvo blanco es harina, estoy aprendiendo a hacer bizcochos. Revisen lo que quieran, el tic-tac es mi despertador, sin él llego tarde a todo. Repito que esos cables son cargadores de móvil, soy una persona muy precavida. Esas pastillas son caramelos de menta, pueden probar uno si quieren. Comprendo que el perro policía se pusiera nervioso, el maletín huele a vainilla. Además, mi madre me metió un táper de lentejas, y eso sí que es un arma de destrucción masiva. Me niego a decir la contraseña delante de ustedes, se reirían de mí. Insisto, solo hay una persona en el mundo que puede abrirlo. No me pregunten cómo, pero ella siempre sabe lo que estoy pensando. Ojalá pudiera llamarla, seguro que llega aquí antes de que acabe esta declaración. Si la ven, díganle que la quiero y que me traiga algo de cenar.'),
           h('div', { class: 'doc-firma' }, 'Fdo.: el detenido'),
         ])
       );

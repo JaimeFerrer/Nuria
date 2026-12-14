@@ -133,6 +133,7 @@ b { color: var(--oro); }
   font-family: 'Special Elite', monospace; font-size: 0.78rem; letter-spacing: .08em;
   border-bottom: 1px dashed rgba(43,36,24,.4); padding-bottom: 6px; margin-bottom: 12px; color: #6b5b3e;
 }
+.declaracion { text-align: justify; line-height: 1.7; }
 .doc-firma { text-align: right; font-style: italic; margin-top: 14px; }
 .sello {
   position: absolute; right: 14px; top: 46px; transform: rotate(14deg);
