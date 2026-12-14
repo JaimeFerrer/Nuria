@@ -298,6 +298,17 @@ b { color: var(--oro); }
 }
 .tecla.pulsada { background: linear-gradient(180deg, #ffe9a8, #e3b341); }
 
+/* etiqueta de la cajita de música */
+.etiqueta-cajita {
+  max-width: 300px; margin: 14px auto; padding: 12px 16px; text-align: center; transform: rotate(-1.5deg);
+  background: #efe2c2; color: #4a3a1c; border: 1px solid #b89b5e; border-radius: 4px;
+  box-shadow: 0 0 0 4px #efe2c2, 0 0 0 5px #b89b5e, 0 8px 18px rgba(0,0,0,.35);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.etiqueta-marca { font-variant: small-caps; letter-spacing: .06em; font-size: 1rem; }
+.etiqueta-ciudad { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-top: 2px; }
+.etiqueta-nota { font-family: 'Caveat', cursive; font-size: 1.25rem; margin-top: 8px; color: #2d4a8a; transform: rotate(-2deg); }
+
 /* ticket */
 .ticket {
   max-width: 320px; margin: 16px auto; background: #fff; color: #222; padding: 20px 18px 26px;

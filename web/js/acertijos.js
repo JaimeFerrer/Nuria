@@ -521,7 +521,7 @@
     titulo: 'La cajita de música',
     icono: '🎵',
     historia:
-      'En el doble fondo del maletín había una <b>cajita de música</b>. Al abrirla suena una melodía de cuatro notas. ' +
+      'En el doble fondo del maletín había una <b>cajita de música</b> antigua, con una etiqueta en la base. Al abrirla suena una melodía de cuatro notas. ' +
       'Escúchala y trata de reproducirla en el piano: las notas que toques quedarán apuntadas en el pentagrama.',
     render(el) {
       const tuyo = pentagrama([], { fantasma: true });
@@ -551,7 +551,13 @@
         tocadas = [];
         tuyo.dibujar(tocadas);
       });
+      const etiqueta = h('div', { class: 'etiqueta-cajita' }, [
+        h('div', { class: 'etiqueta-marca' }, 'Wm. Hartley & Sons · Music Boxes'),
+        h('div', { class: 'etiqueta-ciudad' }, 'Covent Garden · London · 1897'),
+        h('div', { class: 'etiqueta-nota' }, 'Some notes are better written than sung.'),
+      ]);
       el.append(
+        etiqueta,
         h('div', { class: 'centro' }, [escuchar]),
         h('div', { class: 'papel' }, [h('div', { class: 'doc-cabecera' }, 'Tus notas (las últimas 4)'), tuyo]),
         piano,
