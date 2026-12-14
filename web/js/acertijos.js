@@ -118,25 +118,25 @@
         h('div', { class: 'centro' }, [svgReloj(7, 0)]),
         h('div', { class: 'documento nota-cifrada' }, [
           h('div', { class: 'doc-cabecera' }, 'Nota encontrada junto al reloj'),
-          h('p', { class: 'cifrado' }, 'QHPTL LZ PUVJLUAL.'),
-          h('p', { class: 'cifrado' }, 'SH JSHCL LZ JHZJHILS'),
-        ]),
-        h('p', { class: 'nota-pequena' }, 'Alfabeto de referencia: A B C D E F G H I J K L M N O P Q R S T U V W X Y Z (sin Ñ)')
+          h('p', { class: 'cifrado' }, 'ZL XBL KH WVY JBRV KLZJOMYHY LZAL SLTZHPL KL LZAH MVYSH, WVY LZV RV LZAVF ÑHJOLTKV RHYNV.'),
+          h('p', { class: 'cifrado' }, 'PVKLAL.'),
+          h('p', { class: 'cifrado' }, 'RH JRHCL LYLZ AB: OIOJLTJH.'),
+        ])
       );
     },
     pregunta: '¿Cuál es la clave que esconde el mensaje?',
     placeholder: 'La palabra clave',
-    hash: '622ccca3f82b9c21e01a706fdc18c9de979c6dd5f4b7202eb43e7338570803a1',
+    hash: 'a445effb64753d4e209a9cc370dbe152a77889b023bd28bed57abcc547c7fe35',
     pistas: [
       'Es el cifrado César: cada letra se ha desplazado un número fijo de posiciones en el alfabeto. ¿Qué hora marca el reloj?',
-      'El reloj marca las 7. Retrocede 7 letras cada letra del mensaje: Q → J, H → A…',
+      'El reloj marca las 7: retrocede 7 posiciones cada letra del mensaje. Ojo, el alfabeto es el español, así que la Ñ también cuenta. Por ejemplo: Z → S, L → E, Ñ → H.',
     ],
     recompensa: {
       letra: 'I',
       texto:
-        '"JAIME ES INOCENTE. LA CLAVE ES CASCABEL". En la comisaría hay un árbol de Navidad con un cascabel… ' +
-        'y desde que llegó el maletín, <b>sus luces parpadean de forma rara: destellos cortos y largos</b>. ' +
-        'Alguien está mandando un mensaje.',
+        '"La clave eres tú: IBICENCA". Los agentes no entienden nada, pero algo nos dice que tú sí. ' +
+        'Mientras tanto, ha pasado algo raro: desde que llegó el maletín, <b>las luces del árbol de Navidad de la comisaría ' +
+        'parpadean de forma extraña: destellos cortos y largos</b>. Alguien está mandando un mensaje.',
     },
   };
 
