@@ -562,7 +562,7 @@
     placeholder: 'Palabra',
     hash: '7d061fe58dd295bf97bf2e0a39313be7590258b4c07b22b8d90bf26806cda032',
     pistas: [
-      'Las notas también se pueden escribir con letras. En la notación inglesa: La = A, Si = B, Do = C, Re = D, Mi = E, Fa = F, Sol = G.',
+      '¿Sabías que en otros países las notas no se llaman Do, Re, Mi…? En la notación inglesa cada nota se escribe con una letra.',
       'La melodía es Do – La – Fa – Mi. La primera es la nota más grave del piano.',
     ],
     recompensa: {
