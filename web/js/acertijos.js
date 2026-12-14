@@ -459,9 +459,8 @@
     recompensa: {
       letra: 'N',
       texto:
-        'Un pentagrama… ¡En el doble fondo del maletín había una <b>partitura</b> con cuatro notas! ' +
-        'Un detalle: los ingleses no llaman a las notas Do, Re, Mi… sino que usan <b>letras</b>: ' +
-        'La = A, Si = B, Do = C, Re = D, Mi = E, Fa = F, Sol = G.',
+        'Un pentagrama… ¡música! Los agentes han vuelto a revisar el maletín y han encontrado un <b>doble fondo</b>. ' +
+        'Dentro hay una <b>cajita de música</b> que toca una melodía muy corta. Jaime nunca da puntada sin hilo…',
     },
   };
 
@@ -519,15 +518,14 @@
   }
 
   const partitura = {
-    titulo: 'La partitura del doble fondo',
-    icono: '🎼',
+    titulo: 'La cajita de música',
+    icono: '🎵',
     historia:
-      'Esta es la partitura del maletín. Usa el piano para averiguar qué notas son: ' +
-      'cada tecla que pulses aparecerá en rojo en el pentagrama de abajo para que puedas comparar.',
+      'En el doble fondo del maletín había una <b>cajita de música</b>. Al abrirla suena una melodía de cuatro notas. ' +
+      'Escúchala y trata de reproducirla en el piano: las notas que toques quedarán apuntadas en el pentagrama.',
     render(el) {
-      const objetivo = pentagrama(MELODIA);
       const tuyo = pentagrama([], { fantasma: true });
-      const tocadas = [];
+      let tocadas = [];
       const piano = h('div', { class: 'piano' });
       NOTAS.forEach((n) => {
         const b = h('button', { class: 'tecla', type: 'button' }, h('span', {}, n.nombre));
@@ -541,26 +539,31 @@
         });
         piano.append(b);
       });
-      const escuchar = h('button', { class: 'btn btn-sec', type: 'button' }, '🔊 Escuchar la partitura');
+      const escuchar = h('button', { class: 'btn', type: 'button' }, '🎵 Abrir la cajita de música');
       escuchar.addEventListener('click', () => {
         MELODIA.forEach((p, i) => {
           const n = NOTAS.find((x) => x.paso === p);
-          try { tono(n.freq, i * 0.55, 0.5, 'triangle', 0.3); } catch (e) {}
+          try { tono(n.freq, i * 0.7, 0.6, 'triangle', 0.3); } catch (e) {}
         });
       });
+      const borrar = h('button', { class: 'enlace', type: 'button' }, 'Borrar mis notas');
+      borrar.addEventListener('click', () => {
+        tocadas = [];
+        tuyo.dibujar(tocadas);
+      });
       el.append(
-        h('div', { class: 'papel' }, [h('div', { class: 'doc-cabecera' }, 'Partitura encontrada'), objetivo]),
         h('div', { class: 'centro' }, [escuchar]),
         h('div', { class: 'papel' }, [h('div', { class: 'doc-cabecera' }, 'Tus notas (las últimas 4)'), tuyo]),
-        piano
+        piano,
+        borrar
       );
     },
-    pregunta: 'Traduce las notas a letras. ¿Qué palabra forman?',
+    pregunta: '¿Qué palabra esconde la melodía?',
     placeholder: 'Palabra',
     hash: '7d061fe58dd295bf97bf2e0a39313be7590258b4c07b22b8d90bf26806cda032',
     pistas: [
-      'Toca teclas hasta que tu nota roja quede a la misma altura que cada nota negra de la partitura. La primera nota lleva una rayita debajo del pentagrama.',
-      'Las notas son Do – La – Fa – Mi. Ahora usa la equivalencia inglesa que te dio la pista anterior.',
+      'Las notas también se pueden escribir con letras. En la notación inglesa: La = A, Si = B, Do = C, Re = D, Mi = E, Fa = F, Sol = G.',
+      'La melodía es Do – La – Fa – Mi. La primera es la nota más grave del piano.',
     ],
     recompensa: {
       letra: 'C',
