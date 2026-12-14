@@ -151,7 +151,7 @@
     icono: '🎄',
     historia:
       'El árbol de Navidad de la comisaría no deja de parpadear. Pulsa el botón para observar la estrella ' +
-      '(y escucharla: sube el volumen). Hay pausas más largas entre letra y letra.',
+      '(y escucharla: sube el volumen).',
     render(el) {
       const estrella = h('div', { class: 'arbol-estrella' }, '★');
       const bolas = [];
