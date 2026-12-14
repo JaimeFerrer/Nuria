@@ -234,7 +234,7 @@
     { pista: "Licor ibicenco de sobremesa, y no precisamente de una sola planta.", len: 7, clave: 1, hash: 'a089e9bdda20d6c26733bf6766d4e4da86b9deca7bbee55956002b61509fe892' },
     { pista: "Teruel existe, y aquí es donde más cerca está del cielo.", len: 12, clave: 5, hash: 'd3eeb1ba6e1a81cc4603adc60e2fcd1b98464e0585121f9c663a1f202249242e' },
     { pista: "Valle oscense que comparte parque nacional con Monte Perdido.", len: 6, clave: 5, hash: '9e225484f32abba18c277922f436dc92be4e68171d315092ee8c177e4be53f64' },
-    { pista: "Islote frente a Cala d'Hort que, según dicen, tiene un magnetismo especial.", len: 7, clave: 5, hash: 'bc5daac022eb80fd6c162c3c61321fed270ab3be577344977c1b109f049a99ca' },
+    { pista: "Lo llevas tatuado.", len: 7, clave: 5, hash: 'bc5daac022eb80fd6c162c3c61321fed270ab3be577344977c1b109f049a99ca' },
   ];
 
   const crucigrama = {
