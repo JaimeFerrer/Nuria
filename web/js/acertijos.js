@@ -625,18 +625,26 @@
   // ------------------------------------------------------------------
   // 9. Sopa de letras → ORDENALAS
   // ------------------------------------------------------------------
-  const SOPA = ['OREGALON', 'NGOORDOA', 'OTAETRNP', 'BUVDOEAA', 'RREVRSBZ', 'ARLATELA', 'COAOASUM', 'PNREYESM'];
-  const PALABRAS_SOPA = ['POLVORON', 'MUERDAGO', 'MAZAPAN', 'CARBON', 'TURRON', 'REGALO', 'PASTOR', 'ABETO', 'REYES', 'VELA'];
+  const SOPA = [
+    'ANOICARALCED', 'RODSRDDRUETN', 'COAAOALOPAES', 'HGDCTHZTATSO',
+    'IINROOCCNNTT', 'VDAUBMEEEVIE', 'OOCAERIPPEGR', 'CCLVTDPSISOC',
+    'LAAIELENASOE', 'CLJPATRIARTS', 'COXCOMISARIA', 'SEAALLURTAPO',
+  ];
+  const PALABRAS_SOPA = [
+    'ACERTIJO', 'ARCHIVO', 'CALABOZO', 'CANDADO', 'CLAVE', 'COARTADA', 'CODIGO', 'COMISARIA', 'COMISARIO', 'DECLARACION',
+    'EXPEDIENTE', 'INSPECTORA', 'LUPA', 'PATRULLA', 'PISTA', 'PLACA', 'SECRETO', 'SOSPECHOSO', 'TESTIGO',
+  ];
 
   const sopa = {
     titulo: 'La sopa de letras',
     icono: '🔎',
     historia:
-      'Encuentra las 10 palabras (pueden estar en horizontal, vertical, diagonal y también al revés). ' +
-      'Toca cada letra para tacharla. Las <b>letras que sobren</b>, leídas en orden (de izquierda a derecha y de arriba abajo), forman la respuesta.',
+      'Durante el interrogatorio, Jaime no paraba de repetir palabras sueltas. Están todas escondidas aquí, ' +
+      'pero nadie apuntó cuáles eran. Encuéntralas y toca sus letras para tacharlas. ' +
+      'Las <b>letras que sobren</b>, leídas en orden (de izquierda a derecha y de arriba abajo), forman la respuesta.',
     render(el, ctx) {
       const marcadas = new Set(ctx.cargarExtra() || []);
-      const grid = h('div', { class: 'sopa' });
+      const grid = h('div', { class: 'sopa', style: `--n:${SOPA.length}` });
       SOPA.forEach((fila, r) => {
         [...fila].forEach((letra, c) => {
           const k = `${r},${c}`;
@@ -650,25 +658,30 @@
           grid.append(b);
         });
       });
-      const lista = h('div', { class: 'sopa-lista' });
-      PALABRAS_SOPA.forEach((p) => {
-        const s = h('span', { class: 'sopa-palabra' }, p);
-        s.addEventListener('click', () => s.classList.toggle('hecha'));
-        lista.append(s);
-      });
-      el.append(grid, h('p', { class: 'nota-pequena centro' }, 'Toca una palabra de la lista para marcarla como encontrada.'), lista);
+      const quedan = h('p', { class: 'nota-pequena centro' }, '');
+      const contar = () => {
+        const n = SOPA.length * SOPA[0].length - grid.querySelectorAll('.marcada').length;
+        quedan.textContent = `Letras sin tachar: ${n}`;
+      };
+      grid.addEventListener('click', contar);
+      contar();
+      el.append(grid, quedan);
     },
     pregunta: '¿Qué dicen las letras que sobran?',
     placeholder: 'Mensaje',
-    hash: 'e646c1ca666b537a7b297b24df6af907221ace9775d6556985756e03689a074a',
+    // ORDENA LAS NUEVE LETRAS (también vale ORDÉNALAS)
+    hash: [
+      'c70c995f3ff298760ba3024cc11e6b3ebb75b14747d09f57f8bf60fd6cda0ada',
+      'e646c1ca666b537a7b297b24df6af907221ace9775d6556985756e03689a074a',
+    ],
     pistas: [
-      'Las palabras no se cruzan entre ellas mucho: casi cada letra pertenece a una sola palabra. Sobran exactamente 9 letras.',
-      'MUERDAGO va en diagonal desde la esquina inferior derecha hasta la superior izquierda. POLVORON, en la otra diagonal, de abajo arriba.',
+      'Hay 19 palabras, todas relacionadas con un caso policial. Pueden ir en las 8 direcciones (también al revés y en diagonal) y algunas se cruzan y comparten letras. Cuando las tengas todas, quedarán exactamente 20 letras sin tachar.',
+      'Estas son las palabras: ' + PALABRAS_SOPA.join(', ') + '.',
     ],
     recompensa: {
       letra: 'O',
       texto:
-        '"ORDÉNALAS". Las letras que has ido recuperando en cada prueba son las ' +
+        '"ORDENA LAS NUEVE LETRAS". Las letras que has ido recuperando en cada prueba son las ' +
         '<b>letras del candado del maletín</b>, pero desordenadas. Ya tienes las 9.',
     },
   };

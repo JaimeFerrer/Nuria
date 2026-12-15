@@ -13,7 +13,7 @@
 | 6 | El espejo del calabozo | Adivinanza en espejo, torcida y con letras borradas por el vaho: «Cinco cuerdas tengo y nadie me toca, en mí se posan pájaros sin alas: unos negros, otros blancos, y alguno con cola. Una clave me abre sin tener cerradura.» | **PENTAGRAMA** | N |
 | 7 | La cajita de música | Solo se puede escuchar la melodía y reproducirla en el piano: Do-La-Fa-Mi → notación inglesa C-A-F-E | **CAFE** | C |
 | 8 | El ticket de la cafetería | ☕×🥐+🍩=12 · 🥐+🍪×🍩−☕=5 · 🍩×🍩×🥐−☕×☕=16 · (☕+🍪)×🍩−🥐=1 → ☕=2, 🥐=5, 🍪=1, 🍩=2 (respetando el orden de las operaciones; solución única) | **2512** | I |
-| 9 | La sopa de letras | Las 9 letras que sobran | **ORDENALAS** | O |
+| 9 | La sopa de letras | 12×12 sin lista, 19 palabras del caso (ACERTIJO, ARCHIVO, CALABOZO, CANDADO, CLAVE, COARTADA, CODIGO, COMISARIA, COMISARIO, DECLARACION, EXPEDIENTE, INSPECTORA, LUPA, PATRULLA, PISTA, PLACA, SECRETO, SOSPECHOSO, TESTIGO); sobran 20 letras | **ORDENA LAS NUEVE LETRAS** (también vale ORDÉNALAS) | O |
 | 10 | El maletín | Anagrama de las 9 letras: C I A N E N C I O | **INOCENCIA** | — |
 
 Las tildes, mayúsculas y espacios dan igual: `muérdago`, `Muerdago` y `MUERDAGO` valen.
