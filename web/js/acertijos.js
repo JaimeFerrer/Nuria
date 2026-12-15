@@ -57,7 +57,7 @@
       'Lee solo la primera letra de cada frase, de arriba abajo. Es una palabra de 12 letras: un personaje de dibujos muy rápido.',
     ],
     recompensa: {
-      letra: 'C',
+      letra: 'T',
       texto:
         '¡Bip, bip! Así que Jaime quería salir corriendo de aquí… Mientras tanto, la científica ha revisado ese ' +
         '<b>despertador del tic-tac</b> que mencionaba: <b>está parado</b>, y pegada debajo había una nota cifrada. ' +
@@ -132,7 +132,7 @@
       'El reloj marca las 7: retrocede 7 posiciones cada letra del mensaje. Ojo, el alfabeto es el español, así que la Ñ también cuenta. Por ejemplo: Z → S, L → E, Ñ → H.',
     ],
     recompensa: {
-      letra: 'I',
+      letra: 'N',
       texto:
         '"La clave eres tú: IBICENCA". Los agentes no entienden nada, pero algo nos dice que tú sí. ' +
         'Mientras tanto, ha pasado algo raro: desde que llegó el maletín, <b>las luces del árbol de Navidad de la comisaría ' +
@@ -300,7 +300,7 @@
       'Algunas de las más difíciles: 5 = DALTVILA, 8 = POSIDONIA, 12 = VALDELINARES.',
     ],
     recompensa: {
-      letra: 'N',
+      letra: 'R',
       texto:
         'Huella dactilar… ¡claro! La científica ha encontrado las <b>huellas de Jaime en un viejo móvil</b> escondido en el maletín. ' +
         'Analizando las marcas del teclado han reconstruido <b>la secuencia de teclas que pulsó</b> en su último mensaje.',
@@ -457,7 +457,7 @@
       'Tiene que ver con la música. Las "cinco cuerdas" son líneas, los "pájaros" que se posan en ellas son notas (negras, blancas, corcheas…) y la clave es la de sol.',
     ],
     recompensa: {
-      letra: 'N',
+      letra: 'G',
       texto:
         'Un pentagrama… ¡música! Los agentes han vuelto a revisar el maletín y han encontrado un <b>doble fondo</b>. ' +
         'Dentro hay una <b>cajita de música</b> que toca una melodía muy corta. Jaime nunca da puntada sin hilo…',
@@ -572,7 +572,7 @@
       'La melodía es Do – La – Fa – Mi. La primera es la nota más grave del piano.',
     ],
     recompensa: {
-      letra: 'C',
+      letra: 'O',
       texto:
         'En el bolsillo del abrigo de Jaime había un <b>ticket de una cafetería</b>, pero los precios están en emojis. ' +
         'Según el comisario, <b>el total es el código de la taquilla de pruebas</b>.',
@@ -614,7 +614,7 @@
       '☕ = 2 y 🍩 = 2. Con eso, la primera línea te da 🥐 y la segunda 🍪. El código se forma poniendo los cuatro valores seguidos en el orden del ticket.',
     ],
     recompensa: {
-      letra: 'I',
+      letra: 'N',
       texto:
         '2512… ¡el día de Navidad! La taquilla se abrió. Dentro había una <b>sopa de letras</b> ' +
         'con las palabras que Jaime repetía durante el interrogatorio. ' +
@@ -679,7 +679,7 @@
       { texto: 'Estas son las palabras que buscas:', lista: PALABRAS_SOPA },
     ],
     recompensa: {
-      letra: 'O',
+      letra: 'I',
       texto:
         '"ORDENA LAS NUEVE LETRAS". Las letras que has ido recuperando en cada prueba son las ' +
         '<b>letras del candado del maletín</b>, pero desordenadas. Ya tienes las 9.',
@@ -687,7 +687,7 @@
   };
 
   // ------------------------------------------------------------------
-  // 10. El maletín (candado de 9 letras) → INOCENCIA
+  // 10. El maletín (candado de 9 letras) → IGNORANTE
   // ------------------------------------------------------------------
   const maletin = {
     titulo: 'El maletín',
@@ -695,12 +695,12 @@
     final: true,
     historia:
       'Ha llegado el momento. El candado del maletín tiene <b>9 ruedas de letras</b>. ' +
-      'Ordena las letras que has recuperado para formar la palabra que la policía necesita comprobar sobre Jaime.',
+      'Ordena las letras que has recuperado para formar la contraseña. Jaime dijo en su declaración que no quería decirla delante de los agentes porque se reirían de él…',
     pregunta: 'Combinación del candado',
-    hash: 'f22bb9e55ac7cae7cc6a5b7a7d5f135d789b72f938357c1b5a31bafa39e486b7',
+    hash: '04158fe66dc5b16e961a169c53f7203463e5b8c617360a95d946251fa594f473',
     pistas: [
-      'Es lo contrario de "culpabilidad". Usa todas las letras: C, I, A, N, E, N, C, I, O.',
-      'Empieza por I y termina por A.',
+      'Es lo contrario de un sabio… y tiene mucho que ver con lo que hay dentro del maletín. Usa todas las letras: T, N, A, R, E, G, O, N, I.',
+      'Empieza por I y termina por E.',
     ],
   };
 

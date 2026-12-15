@@ -5,16 +5,16 @@
 | # | Prueba | Mecánica | Respuesta | Letra que da |
 |---|--------|----------|-----------|--------------|
 | — | Acceso | Número de expediente de la notificación impresa | `NJ-1225` | — |
-| 1 | La declaración del detenido | Acróstico (primera letra de cada frase) | **CORRECAMINOS** | C |
-| 2 | El reloj parado | Cifrado César con alfabeto español (27 letras, con Ñ); el reloj marca las 7 → desplazamiento 7 (`SÉ QUE DA POR CULO DESCIFRAR ESTE MENSAJE DE ESTA FORMA, POR ESO LO ESTOY HACIENDO LARGO. JÓDETE. LA CLAVE ERES TÚ: IBICENCA.`) | **IBICENCA** | I |
+| 1 | La declaración del detenido | Acróstico (primera letra de cada frase) | **CORRECAMINOS** | T |
+| 2 | El reloj parado | Cifrado César con alfabeto español (27 letras, con Ñ); el reloj marca las 7 → desplazamiento 7 (`SÉ QUE DA POR CULO DESCIFRAR ESTE MENSAJE DE ESTA FORMA, POR ESO LO ESTOY HACIENDO LARGO. JÓDETE. LA CLAVE ERES TÚ: IBICENCA.`) | **IBICENCA** | N |
 | 3 | Las luces del árbol | Código Morse con luces y sonido (·— ·—·· —··· ·— ·—· ·· —·—· ——— ——·— ··— ·) | **ALBARICOQUE** | A |
-| 4 | El crucigrama de la despensa | APROVECHAR, INPUT, ANETO, LOARRE, DALTVILA, FABRIK, DUNE, POSIDONIA, CANDANCHU, TANIT, HIERBAS, VALDELINARES, ORDESA, ESVEDRA → casillas rojas | **HUELLA DACTILAR** | N |
+| 4 | El crucigrama de la despensa | APROVECHAR, INPUT, ANETO, LOARRE, DALTVILA, FABRIK, DUNE, POSIDONIA, CANDANCHU, TANIT, HIERBAS, VALDELINARES, ORDESA, ESVEDRA → casillas rojas | **HUELLA DACTILAR** | R |
 | 5 | La última llamada | Móvil antiguo con huellas en las teclas pulsadas (3,5,6,7,0) y la forma ▢▢ ▢▢▢▢▢▢. Hay que escribir EL ESPEJO en el teclado (33 555 0 33 7777 7 33 5 666) o poner la respuesta | **ESPEJO** (o EL ESPEJO) | E |
-| 6 | El espejo del calabozo | Adivinanza en espejo, torcida y con letras borradas por el vaho: «Cinco cuerdas tengo y nadie me toca, en mí se posan pájaros sin alas: unos negros, otros blancos, y alguno con cola. Una clave me abre sin tener cerradura.» | **PENTAGRAMA** | N |
-| 7 | La cajita de música | Solo se puede escuchar la melodía y reproducirla en el piano: Do-La-Fa-Mi → notación inglesa C-A-F-E | **CAFE** | C |
-| 8 | El ticket de la cafetería | ☕×🥐+🍩=12 · 🥐+🍪×🍩−☕=5 · 🍩×🍩×🥐−☕×☕=16 · (☕+🍪)×🍩−🥐=1 → ☕=2, 🥐=5, 🍪=1, 🍩=2 (respetando el orden de las operaciones; solución única) | **2512** | I |
-| 9 | La sopa de letras | 12×12 sin lista, 19 palabras del caso (ACERTIJO, ARCHIVO, CALABOZO, CANDADO, CLAVE, COARTADA, CODIGO, COMISARIA, COMISARIO, DECLARACION, EXPEDIENTE, INSPECTORA, LUPA, PATRULLA, PISTA, PLACA, SECRETO, SOSPECHOSO, TESTIGO); sobran 20 letras | **ORDENA LAS NUEVE LETRAS** (también vale ORDÉNALAS) | O |
-| 10 | El maletín | Anagrama de las 9 letras: C I A N E N C I O | **INOCENCIA** | — |
+| 6 | El espejo del calabozo | Adivinanza en espejo, torcida y con letras borradas por el vaho: «Cinco cuerdas tengo y nadie me toca, en mí se posan pájaros sin alas: unos negros, otros blancos, y alguno con cola. Una clave me abre sin tener cerradura.» | **PENTAGRAMA** | G |
+| 7 | La cajita de música | Solo se puede escuchar la melodía y reproducirla en el piano: Do-La-Fa-Mi → notación inglesa C-A-F-E | **CAFE** | O |
+| 8 | El ticket de la cafetería | ☕×🥐+🍩=12 · 🥐+🍪×🍩−☕=5 · 🍩×🍩×🥐−☕×☕=16 · (☕+🍪)×🍩−🥐=1 → ☕=2, 🥐=5, 🍪=1, 🍩=2 (respetando el orden de las operaciones; solución única) | **2512** | N |
+| 9 | La sopa de letras | 12×12 sin lista, 19 palabras del caso (ACERTIJO, ARCHIVO, CALABOZO, CANDADO, CLAVE, COARTADA, CODIGO, COMISARIA, COMISARIO, DECLARACION, EXPEDIENTE, INSPECTORA, LUPA, PATRULLA, PISTA, PLACA, SECRETO, SOSPECHOSO, TESTIGO); sobran 20 letras | **ORDENA LAS NUEVE LETRAS** (también vale ORDÉNALAS) | I |
+| 10 | El maletín | Anagrama de las 9 letras: T N A R E G O N I | **IGNORANTE** | — |
 
 Las tildes, mayúsculas y espacios dan igual: `muérdago`, `Muerdago` y `MUERDAGO` valen.
 

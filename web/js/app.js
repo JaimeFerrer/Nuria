@@ -483,7 +483,9 @@
           b.textContent = 'Abriendo…';
           try {
             const paquete = await (await fetch('entradas/' + item.archivo, { cache: 'no-store' })).json();
-            const blob = await descifrar(paquete, clave);
+            let claveEntradas = clave;
+            if (C.claveEnvuelta) claveEntradas = await (await descifrar(C.claveEnvuelta, clave)).text();
+            const blob = await descifrar(paquete, claveEntradas);
             const url = URL.createObjectURL(blob);
             const enlace = h('a', { href: url, download: paquete.nombre });
             document.body.append(enlace);

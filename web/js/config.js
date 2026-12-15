@@ -27,6 +27,10 @@ window.CONFIG = {
   // Mejor PNG con fondo transparente y forma cuadrada. Déjalo en '' para usar la estrella.
   logo: 'img/logo.png',
 
+  // Clave de las entradas cifrada con la palabra del candado (tools/envolver-clave.mjs).
+  // Permite cambiar la palabra final sin volver a cifrar las entradas.
+  claveEnvuelta: {"iteraciones":250000,"salt":"kEvPF5SakafD6hMSd5ICZA==","iv":"0sInqsNjHN/SMovt","datos":"UKINhRxD4DqWc/JPnVD0WZE98U02AyZzow==","tipo":"text/plain"},
+
   // Nombre del espectáculo (se muestra al final, al abrir el maletín)
   espectaculo: 'Ilustres Ignorantes',
 

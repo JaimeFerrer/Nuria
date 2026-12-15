@@ -34,6 +34,10 @@ Edita `web/js/config.js`: pon el nombre del espectáculo y tu mensaje final.
 Las entradas se guardan **cifradas** con la respuesta final (`INOCENCIA`), así que aunque alguien
 encuentre el archivo en la web no puede abrirlo sin resolver el juego.
 
+La palabra del candado ahora es `IGNORANTE`: en `config.js` (`claveEnvuelta`) va la clave de las
+entradas (`INOCENCIA`) cifrada con esa palabra. Si cambias la palabra del candado sin volver a cifrar
+las entradas, genera el bloque nuevo con `node tools/envolver-clave.mjs INOCENCIA NUEVAPALABRA`.
+
 ```bash
 npm install
 ```
