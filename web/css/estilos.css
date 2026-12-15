@@ -466,3 +466,10 @@ body.sin-scroll { overflow: hidden; }
   25% { transform: translateX(-3px); background: #e57373; }
   75% { transform: translateX(3px); background: #e57373; }
 }
+
+.movil-intentos { font-size: .7rem; letter-spacing: .15em; text-align: right; opacity: .8; min-height: 1em; }
+.movil.borrado .movil-pantalla { animation: movil-borrado 1.2s; }
+@keyframes movil-borrado {
+  0%, 30%, 60% { background: #e57373; }
+  15%, 45%, 100% { background: inherit; }
+}

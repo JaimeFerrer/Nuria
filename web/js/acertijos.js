@@ -342,7 +342,8 @@
       'Este es el viejo móvil de Jaime (uno de los de antes, de teclas). Dejó un <b>mensaje a medio escribir</b> que no llegó a enviar, ' +
       'y la memoria está dañada: solo se sabe cuántas letras tiene cada palabra. ' +
       'La científica ha revelado las <b>huellas dactilares</b> del teclado: cuanto más marcada está una huella, más veces se pulsó esa tecla. ' +
-      'Toca una casilla de la pantalla y escribe una letra con el teclado: <b>si es la correcta, se quedará en verde</b>.',
+      'Toca una casilla de la pantalla y escribe una letra con el teclado: <b>si es la correcta, se quedará en verde</b>. ' +
+      'Pero cuidado: el móvil tiene un sistema de seguridad y, <b>si fallas 3 letras, borrará todo el mensaje</b>.',
     render(el, ctx) {
       const total = HASH_LETRAS_MOVIL.length;
       const guardado = ctx.cargarExtra() || {};
@@ -356,8 +357,11 @@
       let provisional = '';
       let temporizador = null;
       let resuelto = bien.every(Boolean);
+      const MAX_FALLOS = 3;
+      let fallos = Number(guardado.fallos) || 0;
 
       const estadoPantalla = h('div', { class: 'movil-estado' }, resuelto ? '✔ MENSAJE RECUPERADO' : 'MENSAJE SIN ENVIAR');
+      const intentosEl = h('div', { class: 'movil-intentos' });
       const casillasEl = h('div', { class: 'movil-casillas' });
       const casillas = [];
       let pos = 0;
@@ -378,8 +382,9 @@
         casillasEl.append(palabra);
       });
 
-      const guardar = () => ctx.guardarExtra({ letras, bien });
+      const guardar = () => ctx.guardarExtra({ letras, bien, fallos });
       const pintar = () => {
+        intentosEl.textContent = resuelto ? '' : 'Intentos: ' + '●'.repeat(MAX_FALLOS - fallos) + '○'.repeat(fallos);
         casillas.forEach((c, k) => {
           const actual = k === sel && provisional ? provisional : letras[k];
           c.textContent = actual || '';
@@ -404,9 +409,22 @@
         if (ok) {
           if (sel === k) sel = siguienteLibre(k);
         } else {
+          fallos++;
           casillas[k].classList.remove('mal');
           void casillas[k].offsetWidth;
           casillas[k].classList.add('mal');
+          if (fallos >= MAX_FALLOS) {
+            // 3 fallos: el móvil se bloquea y borra todo el mensaje
+            fallos = 0;
+            letras.fill('');
+            bien.fill(false);
+            sel = 0;
+            estadoPantalla.textContent = '⚠ 3 FALLOS · MENSAJE BORRADO';
+            movilEl.classList.remove('borrado');
+            void movilEl.offsetWidth;
+            movilEl.classList.add('borrado');
+            setTimeout(() => { if (!resuelto) estadoPantalla.textContent = 'MENSAJE SIN ENVIAR'; }, 2500);
+          }
         }
         guardar();
         pintar();
@@ -480,9 +498,9 @@
         teclado.append(b);
       });
 
-      const movilEl = h('div', { class: 'movil' + (resuelto ? ' acierto' : '') }, [h('div', { class: 'movil-pantalla' }, [estadoPantalla, casillasEl]), teclado]);
+      const movilEl = h('div', { class: 'movil' + (resuelto ? ' acierto' : '') }, [h('div', { class: 'movil-pantalla' }, [estadoPantalla, casillasEl, intentosEl]), teclado]);
       pintar();
-      el.append(movilEl, h('p', { class: 'nota-pequena centro' }, 'Toca una casilla para elegir dónde escribir · ✱ borra la casilla · # borra todo lo que no está en verde'));
+      el.append(movilEl, h('p', { class: 'nota-pequena centro' }, 'Toca una casilla para elegir dónde escribir · ✱ borra la casilla · # borra todo lo que no está en verde · 3 fallos y se borra todo'));
     },
     pregunta: '¿Dónde te pide Jaime que mires?',
     placeholder: 'Respuesta',
