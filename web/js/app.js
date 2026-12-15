@@ -292,7 +292,34 @@
     const usadas = estado.pistas[i] || 0;
     const caja = h('div', { class: 'pistas' });
     a.pistas.forEach((p, k) => {
-      if (k < usadas) caja.append(h('div', { class: 'pista' }, [h('b', {}, `Ayuda ${k + 1}: `), p]));
+      if (k >= usadas) return;
+      // Una ayuda puede ser texto o { texto, lista }: la lista sale como palabras que se pueden tachar
+      if (typeof p === 'string') {
+        caja.append(h('div', { class: 'pista' }, [h('b', {}, `Ayuda ${k + 1}: `), p]));
+        return;
+      }
+      const claveGuardado = `pista-${i}-${k}`;
+      const tachadas = new Set(estado.extra[claveGuardado] || []);
+      const lista = h('div', { class: 'sopa-lista' });
+      p.lista.forEach((palabra) => {
+        const chip = h('span', { class: 'sopa-palabra' + (tachadas.has(palabra) ? ' hecha' : '') }, palabra);
+        chip.addEventListener('click', () => {
+          if (tachadas.has(palabra)) tachadas.delete(palabra);
+          else tachadas.add(palabra);
+          chip.classList.toggle('hecha');
+          estado.extra[claveGuardado] = [...tachadas];
+          guardar();
+        });
+        lista.append(chip);
+      });
+      caja.append(
+        h('div', { class: 'pista' }, [
+          h('b', {}, `Ayuda ${k + 1}: `),
+          p.texto,
+          lista,
+          h('p', { class: 'nota-pequena' }, 'Toca una palabra para tacharla cuando la encuentres.'),
+        ])
+      );
     });
     if (usadas < a.pistas.length && !resuelto(i)) {
       const b = h('button', { class: 'btn btn-sec' }, usadas === 0 ? '💡 Pedir ayuda al comisario' : '💡 Pedir otra ayuda');

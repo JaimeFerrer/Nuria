@@ -676,7 +676,7 @@
     ],
     pistas: [
       'Hay 19 palabras, todas relacionadas con un caso policial. Pueden ir en las 8 direcciones (también al revés y en diagonal) y algunas se cruzan y comparten letras. Cuando las tengas todas, quedarán exactamente 20 letras sin tachar.',
-      'Estas son las palabras: ' + PALABRAS_SOPA.join(', ') + '.',
+      { texto: 'Estas son las palabras que buscas:', lista: PALABRAS_SOPA },
     ],
     recompensa: {
       letra: 'O',
