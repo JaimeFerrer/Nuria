@@ -584,10 +584,10 @@
   // ------------------------------------------------------------------
   const ticket = {
     titulo: 'El ticket de la cafetería',
-    icono: '☕',
+    icono: '☕️',
     historia:
-      'Cada producto vale un número entero de euros, entre 1 y 9. Ojo: los camareros de esta cafetería ' +
-      '<b>respetan siempre el orden de las operaciones</b> (primero multiplicar, luego sumar y restar).',
+      'En el bolsillo de Jaime había este ticket. Los precios no aparecen, solo estas cuentas. ' +
+      'Cada producto vale un número entero de euros, entre 1 y 9.',
     render(el) {
       const linea = (izq, der) => h('div', { class: 'ticket-linea' }, [h('span', {}, izq), h('span', {}, der)]);
       el.append(
@@ -595,12 +595,12 @@
           h('div', { class: 'ticket-titulo' }, 'CAFETERÍA EL CALCETÍN'),
           h('div', { class: 'ticket-sub' }, 'C/ del Belén, 24 · Mesa 7'),
           h('div', { class: 'ticket-sep' }),
-          linea('☕ + ☕ + ☕', '= 6'),
-          linea('☕ + 🥐 + 🥐', '= 12'),
-          linea('🥐 − 🍪 × ☕', '= 3'),
-          linea('🍩 × 🥐 − 🍪', '= 9'),
+          linea('☕️ × 🥐 + 🍩', '= 12'),
+          linea('🥐 + 🍪 × 🍩 − ☕️', '= 5'),
+          linea('🍩 × 🍩 × 🥐 − ☕️ × ☕️', '= 16'),
+          linea('(☕️ + 🍪) × 🍩 − 🥐', '= 1'),
           h('div', { class: 'ticket-sep' }),
-          h('div', { class: 'ticket-total' }, [h('span', {}, 'CÓDIGO TAQUILLA'), h('span', {}, '☕ 🥐 🍪 🍩')]),
+          h('div', { class: 'ticket-total' }, [h('span', {}, 'CÓDIGO TAQUILLA'), h('span', {}, '☕️ 🥐 🍪 🍩')]),
           h('div', { class: 'ticket-sub' }, '¡Gracias por su visita!'),
         ])
       );
@@ -610,8 +610,8 @@
     numerico: true,
     hash: '376031dc30bb12ec5b5f322a94f7a351c68712e5a922e6d6de6a6159b76c97f0',
     pistas: [
-      'Empieza por la primera línea: tres cafés valen 6. Con eso puedes sacar el cruasán en la segunda.',
-      '☕ = 2 y 🥐 = 5. En la tercera línea, primero se multiplica 🍪 × ☕ y luego se resta a 5. El código se forma poniendo los cuatro valores seguidos.',
+      'Si las cuentas no te cuadran, recuerda lo que te enseñaron en el colegio: primero los paréntesis, luego multiplicaciones y divisiones, y al final sumas y restas. Ninguna línea se resuelve sola: tendrás que combinarlas o probar valores.',
+      '☕ = 2 y 🍩 = 2. Con eso, la primera línea te da 🥐 y la segunda 🍪. El código se forma poniendo los cuatro valores seguidos en el orden del ticket.',
     ],
     recompensa: {
       letra: 'I',
