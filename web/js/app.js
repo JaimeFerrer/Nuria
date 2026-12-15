@@ -476,7 +476,7 @@
       zona.append(h('h3', { class: 'centro' }, 'Tus entradas'));
       const clave = estado.clave || '';
       for (const item of manifest.archivos) {
-        const b = h('button', { class: 'btn btn-grande btn-oro' }, `⬇ Descargar ${item.etiqueta}`);
+        const b = h('button', { class: 'btn btn-grande btn-oro' }, `🎟️ Ver ${item.etiqueta}`);
         b.addEventListener('click', async () => {
           b.disabled = true;
           const textoOriginal = b.textContent;
@@ -486,13 +486,8 @@
             let claveEntradas = clave;
             if (C.claveEnvuelta) claveEntradas = await (await descifrar(C.claveEnvuelta, clave)).text();
             const blob = await descifrar(paquete, claveEntradas);
-            const url = URL.createObjectURL(blob);
-            const enlace = h('a', { href: url, download: paquete.nombre });
-            document.body.append(enlace);
-            enlace.click();
-            enlace.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
-            b.textContent = '✔ ' + textoOriginal.replace('⬇ ', '');
+            await visorEntradas(blob, paquete.nombre);
+            b.textContent = textoOriginal;
           } catch (e) {
             console.error(e);
             b.textContent = 'No se pudo abrir. Inténtalo de nuevo';
@@ -504,6 +499,67 @@
     } catch (e) {
       zona.innerHTML = '';
       zona.append(h('p', { class: 'nota-pequena centro' }, 'Las entradas te las dará Jaime en persona 😉'));
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // Visor de entradas: muestra el PDF dentro de la app y permite
+  // descargarlo o compartirlo (guardar en Archivos, WhatsApp, etc.)
+  // ------------------------------------------------------------------
+  function descargarBlob(blob, nombre) {
+    const url = URL.createObjectURL(blob);
+    const enlace = h('a', { href: url, download: nombre });
+    document.body.append(enlace);
+    enlace.click();
+    enlace.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
+  async function visorEntradas(blob, nombre) {
+    const paginas = h('div', { class: 'visor-paginas' }, h('p', { class: 'centro' }, 'Cargando entradas…'));
+    const cerrar = h('button', { class: 'visor-cerrar', 'aria-label': 'Cerrar' }, '✕');
+    const descargar = h('button', { class: 'btn btn-grande btn-oro' }, '⬇ Descargar entradas');
+    const archivo = new File([blob], nombre, { type: blob.type || 'application/pdf' });
+    const acciones = h('div', { class: 'visor-acciones' }, descargar);
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      const compartir = h('button', { class: 'btn btn-grande' }, '📤 Guardar o compartir');
+      compartir.addEventListener('click', () => {
+        navigator.share({ files: [archivo], title: nombre }).catch(() => {});
+      });
+      acciones.append(compartir);
+    }
+    const visor = h('div', { class: 'visor' }, [
+      h('div', { class: 'visor-cabecera' }, [h('b', {}, '🎟️ Tus entradas'), cerrar]),
+      paginas,
+      acciones,
+    ]);
+    descargar.addEventListener('click', () => descargarBlob(blob, nombre));
+    cerrar.addEventListener('click', () => { visor.remove(); document.body.classList.remove('sin-scroll'); });
+    document.body.append(visor);
+    document.body.classList.add('sin-scroll');
+
+    try {
+      const base = new URL('.', location.href);
+      const pdfjs = await import(new URL('vendor/pdf.min.js?v=4.10', base).href);
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.js?v=4.10', base).href;
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
+      paginas.innerHTML = '';
+      const ancho = Math.min(paginas.clientWidth || window.innerWidth, 900);
+      const ppp = Math.min(window.devicePixelRatio || 1, 3);
+      for (let n = 1; n <= doc.numPages; n++) {
+        const pagina = await doc.getPage(n);
+        const escala = (ancho / pagina.getViewport({ scale: 1 }).width) * ppp;
+        const vista = pagina.getViewport({ scale: escala });
+        const lienzo = h('canvas', { class: 'visor-pagina' });
+        lienzo.width = vista.width;
+        lienzo.height = vista.height;
+        paginas.append(lienzo);
+        await pagina.render({ canvasContext: lienzo.getContext('2d'), viewport: vista }).promise;
+      }
+    } catch (e) {
+      console.error(e);
+      paginas.innerHTML = '';
+      paginas.append(h('p', { class: 'centro' }, 'No se puede mostrar la vista previa en este móvil, pero puedes descargar las entradas con el botón de abajo.'));
     }
   }
 
