@@ -312,12 +312,28 @@
   // ------------------------------------------------------------------
   // Teclado del móvil antiguo. huella = cuántas veces se pulsó (0 = limpia)
   const TECLAS = [
-    { num: '1', letras: '.,?!', huella: 0 }, { num: '2', letras: 'ABC', huella: 0 }, { num: '3', letras: 'DEF', huella: 3 },
-    { num: '4', letras: 'GHI', huella: 0 }, { num: '5', letras: 'JKL', huella: 2 }, { num: '6', letras: 'MNO', huella: 2 },
+    { num: '1', letras: '.,?!', huella: 0 }, { num: '2', letras: 'ABC', huella: 1 }, { num: '3', letras: 'DEF', huella: 3 },
+    { num: '4', letras: 'GHI', huella: 2 }, { num: '5', letras: 'JKL', huella: 2 }, { num: '6', letras: 'MNO', huella: 2 },
     { num: '7', letras: 'PQRS', huella: 3 }, { num: '8', letras: 'TUV', huella: 0 }, { num: '9', letras: 'WXYZ', huella: 0 },
     { num: '*', letras: '', huella: 0 }, { num: '0', letras: ' ', huella: 1 }, { num: '#', letras: '', huella: 0 },
   ];
-  const HASH_MENSAJE_MOVIL = '2bf0124b95b85e69ec669f621539a591047ec92524729096004498697f475fe8'; // EL ESPEJO
+  // Mensaje: MIRA EL ESPEJO. Cada casilla se comprueba por separado (hash de "MOVIL" + posición + letra)
+  // para que se ponga en verde al acertar esa letra.
+  const PALABRAS_MOVIL = [4, 2, 6];
+  const HASH_LETRAS_MOVIL = [
+    '9123ad6d48e90596fa07b4ddbc5addedeaa3562f16c12fce897a66003767ce17',
+    '79ae6f756ab133cb6376736bd69e287f0c1a3fb3b6294729bb2ec8dd358a9a06',
+    'b1ec8f6c6f602b0d618949285acd013cb83b5d64b35f2c1babccf54d3a102c30',
+    '38c580d78fa1da34c71ab915bbd595780a2138bd02d843c9fdc9a4a7f056e20a',
+    'd0051525f1eeabb6fcb3aa2e1bfdfef1277df8ad407de077c55aed7062b1ea80',
+    '82a467c81d7f81a3ccb38f22398bdc39786d628bfb680a86b12f014e70ab234d',
+    '3dda63634a3fa3e2b2e949b7d7aff0737208fe349a6971caca8e6d3b1e7228b6',
+    '67946c298c6e2137b8490c23613580500c57438e84d5649ac33c382986cc2a60',
+    '318ec79b87c338021bca31493089cda4fe8c7037776ec806ed9225f57debecda',
+    '3ee59b088cbdaaa2234877f1d6475678d1ecb6cb01430f6026a2e69f8e4fa193',
+    'e7bba4273022717defe1f0046d65ad5f1884cc88c5da517a326c087c1d4806b2',
+    '20c21994aec080e6edbee8877d3ac7648faa00b5df7d4a36e6560d07ea137ea8',
+  ];
 
   const movil = {
     titulo: 'La última llamada',
@@ -326,39 +342,96 @@
       'Este es el viejo móvil de Jaime (uno de los de antes, de teclas). Dejó un <b>mensaje a medio escribir</b> que no llegó a enviar, ' +
       'y la memoria está dañada: solo se sabe cuántas letras tiene cada palabra. ' +
       'La científica ha revelado las <b>huellas dactilares</b> del teclado: cuanto más marcada está una huella, más veces se pulsó esa tecla. ' +
-      'Prueba a escribir el mensaje: si aciertas, el móvil lo reconocerá.',
+      'Toca una casilla de la pantalla y escribe una letra con el teclado: <b>si es la correcta, se quedará en verde</b>.',
     render(el, ctx) {
-      const pantalla = h('div', { class: 'movil-texto' }, '');
-      const estadoPantalla = h('div', { class: 'movil-estado' }, 'MENSAJE SIN ENVIAR');
-      const patron = h('div', { class: 'movil-patron' }, '▢▢ ▢▢▢▢▢▢');
-      let texto = '';
+      const total = HASH_LETRAS_MOVIL.length;
+      const guardado = ctx.cargarExtra() || {};
+      const letras = Array.isArray(guardado.letras) ? guardado.letras.slice(0, total) : [];
+      while (letras.length < total) letras.push('');
+      const bien = Array.isArray(guardado.bien) ? guardado.bien.slice(0, total) : [];
+      while (bien.length < total) bien.push(false);
+      let sel = bien.indexOf(false);
       let ultima = null;
       let pulsaciones = 0;
+      let provisional = '';
       let temporizador = null;
-      let resuelto = false;
+      let resuelto = bien.every(Boolean);
 
-      const pintar = (provisional = '') => {
-        pantalla.textContent = (texto + provisional) || ' ';
+      const estadoPantalla = h('div', { class: 'movil-estado' }, resuelto ? '✔ MENSAJE RECUPERADO' : 'MENSAJE SIN ENVIAR');
+      const casillasEl = h('div', { class: 'movil-casillas' });
+      const casillas = [];
+      let pos = 0;
+      PALABRAS_MOVIL.forEach((n) => {
+        const palabra = h('div', { class: 'movil-palabra' });
+        for (let k = 0; k < n; k++) {
+          const idx = pos++;
+          const c = h('button', { type: 'button', class: 'movil-casilla', 'aria-label': `Letra ${idx + 1}` });
+          c.addEventListener('click', () => {
+            if (resuelto) return;
+            confirmar();
+            sel = idx;
+            pintar();
+          });
+          casillas.push(c);
+          palabra.append(c);
+        }
+        casillasEl.append(palabra);
+      });
+
+      const guardar = () => ctx.guardarExtra({ letras, bien });
+      const pintar = () => {
+        casillas.forEach((c, k) => {
+          const actual = k === sel && provisional ? provisional : letras[k];
+          c.textContent = actual || '';
+          c.classList.toggle('bien', bien[k]);
+          c.classList.toggle('activa', k === sel && !resuelto);
+          c.classList.toggle('provisional', k === sel && !!provisional);
+        });
       };
-      const comprobarMensaje = async () => {
-        if (resuelto) return;
-        if (await ctx.comprobar(texto, HASH_MENSAJE_MOVIL)) {
+      const siguienteLibre = (desde) => {
+        for (let d = 1; d <= total; d++) {
+          const k = (desde + d) % total;
+          if (!bien[k]) return k;
+        }
+        return -1;
+      };
+      const comprobarCasilla = async (k) => {
+        const letra = letras[k];
+        if (!letra) return;
+        const ok = await ctx.comprobar('MOVIL' + k + letra, HASH_LETRAS_MOVIL[k]);
+        if (letras[k] !== letra) return; // cambió mientras se comprobaba
+        bien[k] = ok;
+        if (ok) {
+          if (sel === k) sel = siguienteLibre(k);
+        } else {
+          casillas[k].classList.remove('mal');
+          void casillas[k].offsetWidth;
+          casillas[k].classList.add('mal');
+        }
+        guardar();
+        pintar();
+        if (bien.every(Boolean) && !resuelto) {
           resuelto = true;
+          sel = -1;
           estadoPantalla.textContent = '✔ MENSAJE RECUPERADO';
           movilEl.classList.add('acierto');
-          setTimeout(() => ctx.resolver(), 1200);
+          pintar();
+          setTimeout(() => ctx.resolver(), 1400);
         }
       };
-      const confirmar = () => {
-        if (ultima) {
-          const t = TECLAS.find((x) => x.num === ultima);
-          if (t.letras) texto += t.letras[(pulsaciones - 1) % t.letras.length];
+      function confirmar() {
+        clearTimeout(temporizador);
+        if (ultima && provisional && sel >= 0 && !bien[sel]) {
+          letras[sel] = provisional;
+          const k = sel;
+          guardar();
+          comprobarCasilla(k);
         }
         ultima = null;
         pulsaciones = 0;
+        provisional = '';
         pintar();
-        comprobarMensaje();
-      };
+      }
 
       const teclado = h('div', { class: 'movil-teclado' });
       TECLAS.forEach((t) => {
@@ -370,42 +443,58 @@
         b.addEventListener('click', () => {
           if (resuelto) return;
           if (t.num === '*') {
-            confirmar();
-            texto = texto.slice(0, -1);
+            // borra la casilla seleccionada (si no está en verde)
+            clearTimeout(temporizador);
+            ultima = null; pulsaciones = 0; provisional = '';
+            if (sel >= 0 && !bien[sel]) letras[sel] = '';
+            guardar();
             return pintar();
           }
           if (t.num === '#') {
+            // borra todas las casillas que no están en verde
             clearTimeout(temporizador);
-            ultima = null;
-            pulsaciones = 0;
-            texto = '';
+            ultima = null; pulsaciones = 0; provisional = '';
+            letras.forEach((_, k) => { if (!bien[k]) letras[k] = ''; });
+            guardar();
             return pintar();
           }
+          if (t.num === '0') {
+            // espacio: salta al principio de la palabra siguiente
+            confirmar();
+            let inicio = 0;
+            const inicios = PALABRAS_MOVIL.map((n) => { const i0 = inicio; inicio += n; return i0; });
+            const sig = inicios.find((i0) => i0 > sel);
+            sel = sig !== undefined ? sig : inicios[0];
+            if (bien[sel]) { const l = siguienteLibre(sel); if (l >= 0) sel = l; }
+            return pintar();
+          }
+          if (t.num === '1' || sel < 0) return;
           if (ultima !== t.num) confirmar();
           ultima = t.num;
           pulsaciones++;
+          provisional = t.letras[(pulsaciones - 1) % t.letras.length];
+          pintar();
           clearTimeout(temporizador);
-          pintar(t.letras[(pulsaciones - 1) % t.letras.length]);
           temporizador = setTimeout(confirmar, 1000);
         });
         teclado.append(b);
       });
-      pintar();
 
-      const movilEl = h('div', { class: 'movil' }, [h('div', { class: 'movil-pantalla' }, [estadoPantalla, patron, pantalla]), teclado]);
-      el.append(movilEl, h('p', { class: 'nota-pequena centro' }, '✱ borra la última letra · # borra todo'));
+      const movilEl = h('div', { class: 'movil' + (resuelto ? ' acierto' : '') }, [h('div', { class: 'movil-pantalla' }, [estadoPantalla, casillasEl]), teclado]);
+      pintar();
+      el.append(movilEl, h('p', { class: 'nota-pequena centro' }, 'Toca una casilla para elegir dónde escribir · ✱ borra la casilla · # borra todo lo que no está en verde'));
     },
-    pregunta: '¿Qué escribió Jaime en el móvil?',
+    pregunta: '¿Dónde te pide Jaime que mires?',
     placeholder: 'Respuesta',
-    // ESPEJO o EL ESPEJO (MIRA EL ESPEJO también vale)
+    // Palabra clave: ESPEJO (también valen EL ESPEJO y MIRA EL ESPEJO)
     hash: [
       'd2760ee2c196461c69baa1e16380446d58519daa5b8e2ad999ce688a4a153ccb',
       '2bf0124b95b85e69ec669f621539a591047ec92524729096004498697f475fe8',
       'a82bd21c942e1b14c35c234e796c26e2006282b723a8ce14162583d899b16c9d',
     ],
     pistas: [
-      'Para escribir una letra se pulsaba su tecla varias veces: 2 = A, 22 = B, 222 = C… y el 0 era el espacio. Fíjate en qué teclas tienen huellas: las letras del mensaje solo pueden salir de ellas. Las huellas más marcadas son las que más se pulsaron.',
-      'La científica ha conseguido el registro completo de pulsaciones (los bloques de 4 son solo el formato del informe, ignóralos): 3355 5033 7777 7335 666',
+      'Para escribir una letra se pulsaba su tecla varias veces: 2 = A, 22 = B, 222 = C… y el 0 era el espacio. Fíjate en qué teclas tienen huellas: las letras del mensaje solo pueden salir de ellas. Puedes ir probando letra a letra en cada casilla: las que aciertes se quedan en verde.',
+      'La científica ha conseguido el registro completo de pulsaciones (los bloques de 4 son solo el formato del informe, ignóralos): 6444 7772 0335 5503 3777 7733 5666',
     ],
     recompensa: {
       letra: 'E',

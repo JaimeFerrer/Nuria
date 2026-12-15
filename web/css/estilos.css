@@ -448,3 +448,21 @@ body.sin-scroll { overflow: hidden; }
   border-top: 1px solid rgba(255,255,255,.15);
 }
 .visor-acciones .btn { margin: 0; }
+
+/* ---------- móvil: casillas del mensaje ---------- */
+.movil-casillas { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; padding: 4px 0 2px; }
+.movil-palabra { display: flex; gap: 3px; }
+.movil-casilla {
+  width: 22px; height: 28px; padding: 0; border: 1.5px solid rgba(30, 50, 20, .55); border-radius: 3px;
+  background: rgba(255, 255, 255, .25); color: #1d2b12; font: 700 16px/1 'Courier New', monospace;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.movil-casilla.activa { border-color: #1d2b12; box-shadow: 0 0 0 2px rgba(29, 43, 18, .5); background: rgba(255, 255, 255, .5); }
+.movil-casilla.provisional { color: #555; }
+.movil-casilla.bien { background: #3fa34d; border-color: #2a7a36; color: #fff; cursor: default; }
+.movil-casilla.mal { animation: casilla-mal .45s; }
+@keyframes casilla-mal {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); background: #e57373; }
+  75% { transform: translateX(3px); background: #e57373; }
+}
