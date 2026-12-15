@@ -434,7 +434,6 @@
           estadoPantalla.textContent = '✔ MENSAJE RECUPERADO';
           movilEl.classList.add('acierto');
           pintar();
-          setTimeout(() => ctx.resolver(), 1400);
         }
       };
       function confirmar() {
