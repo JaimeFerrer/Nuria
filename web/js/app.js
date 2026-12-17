@@ -33,6 +33,37 @@
   // ------------------------------------------------------------------
   // Utilidades de interfaz
   // ------------------------------------------------------------------
+  // ------------------------------------------------------------------
+  // Instalar en la pantalla de inicio
+  // ------------------------------------------------------------------
+  let avisoInstalar = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    avisoInstalar = e;
+    document.querySelectorAll('.instalar').forEach((x) => x.replaceWith(botonInstalar()));
+  });
+  window.addEventListener('appinstalled', () => document.querySelectorAll('.instalar').forEach((x) => x.remove()));
+
+  function botonInstalar() {
+    const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    if (instalada) return h('span', { class: 'instalar', hidden: '' });
+    if (avisoInstalar) {
+      const b = h('button', { class: 'enlace instalar', type: 'button' }, '📲 Instalar la app en el móvil');
+      b.addEventListener('click', async () => {
+        avisoInstalar.prompt();
+        await avisoInstalar.userChoice.catch(() => {});
+        avisoInstalar = null;
+        b.remove();
+      });
+      return b;
+    }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) {
+      return h('p', { class: 'nota-pequena instalar', style: 'text-align:center', html: '📲 Para tenerla en tu pantalla de inicio: pulsa <b>Compartir</b> <span aria-hidden="true">⬆︎</span> y luego <b>«Añadir a pantalla de inicio»</b>.' });
+    }
+    return h('span', { class: 'instalar', hidden: '' });
+  }
+
   function limpiar() {
     app.innerHTML = '';
     window.scrollTo(0, 0);
@@ -126,6 +157,7 @@
           btn,
         ]),
         h('p', { class: 'nota-pequena centro' }, 'Toda actividad en este sistema queda registrada.'),
+        botonInstalar(),
       ]),
       cinta('NO PASAR')
     );
@@ -193,6 +225,7 @@
         bolsaPruebas(),
         lista,
         h('button', { class: 'enlace', type: 'button', id: 'releer' }, 'Releer la comunicación de la policía'),
+        botonInstalar(),
       ])
     );
     document.getElementById('releer').addEventListener('click', () => {
