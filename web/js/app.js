@@ -40,28 +40,31 @@
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     avisoInstalar = e;
-    document.querySelectorAll('.instalar').forEach((x) => x.replaceWith(botonInstalar()));
   });
   window.addEventListener('appinstalled', () => document.querySelectorAll('.instalar').forEach((x) => x.remove()));
 
   function botonInstalar() {
     const instalada = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
     if (instalada) return h('span', { class: 'instalar', hidden: '' });
-    if (avisoInstalar) {
-      const b = h('button', { class: 'enlace instalar', type: 'button' }, '📲 Instalar la app en el móvil');
-      b.addEventListener('click', async () => {
+    const b = h('button', { class: 'btn btn-grande btn-instalar', type: 'button' }, '📲 Instalar la app en el móvil');
+    const ayuda = h('p', { class: 'nota-pequena instalar-ayuda', hidden: '' });
+    ayuda.innerHTML = 'Abre el menú de Chrome <b>⋮</b> (arriba a la derecha) y pulsa <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.';
+    b.addEventListener('click', async () => {
+      if (avisoInstalar) {
         avisoInstalar.prompt();
-        await avisoInstalar.userChoice.catch(() => {});
+        const r = await avisoInstalar.userChoice.catch(() => null);
         avisoInstalar = null;
-        b.remove();
-      });
-      return b;
-    }
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (ios) {
-      return h('p', { class: 'nota-pequena instalar', style: 'text-align:center', html: '📲 Para tenerla en tu pantalla de inicio: pulsa <b>Compartir</b> <span aria-hidden="true">⬆︎</span> y luego <b>«Añadir a pantalla de inicio»</b>.' });
-    }
-    return h('span', { class: 'instalar', hidden: '' });
+        if (r && r.outcome === 'accepted') caja.remove();
+      } else {
+        ayuda.hidden = false;
+      }
+    });
+    const caja = h('div', { class: 'instalar' }, [
+      b,
+      h('p', { class: 'nota-pequena instalar-sub' }, 'Tendrás el expediente en tu pantalla de inicio, como una app más.'),
+      ayuda,
+    ]);
+    return caja;
   }
 
   function limpiar() {
@@ -156,8 +159,8 @@
           error,
           btn,
         ]),
-        h('p', { class: 'nota-pequena centro' }, 'Toda actividad en este sistema queda registrada.'),
         botonInstalar(),
+        h('p', { class: 'nota-pequena centro' }, 'Toda actividad en este sistema queda registrada.'),
       ]),
       cinta('NO PASAR')
     );
@@ -224,8 +227,8 @@
         h('h2', { class: 'titulo-seccion' }, 'Pruebas del caso'),
         bolsaPruebas(),
         lista,
-        h('button', { class: 'enlace', type: 'button', id: 'releer' }, 'Releer la comunicación de la policía'),
         botonInstalar(),
+        h('button', { class: 'enlace', type: 'button', id: 'releer' }, 'Releer la comunicación de la policía'),
       ])
     );
     document.getElementById('releer').addEventListener('click', () => {

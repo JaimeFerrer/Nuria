@@ -483,3 +483,16 @@ body.sin-scroll { overflow: hidden; }
 }
 .pista-letra b { font-size: 1.1rem; line-height: 1.1; }
 .pista-letra small { font-size: .62rem; opacity: .6; }
+
+/* ---------- botón de instalar la app ---------- */
+.instalar { margin: 18px 0 0; text-align: center; }
+.btn-instalar {
+  background: transparent; color: var(--oro); border: 2px solid var(--oro); box-shadow: none;
+  animation: latido-instalar 2.4s ease-in-out infinite;
+}
+.instalar-sub { margin: 6px 0 0; }
+.instalar-ayuda { margin: 8px 0 0; padding: 10px 12px; border-radius: 8px; background: rgba(227,179,65,.1); color: #fff; }
+@keyframes latido-instalar {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227,179,65,.0); }
+  50% { box-shadow: 0 0 0 6px rgba(227,179,65,.25); }
+}
