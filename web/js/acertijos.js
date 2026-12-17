@@ -129,7 +129,7 @@
     hash: 'a445effb64753d4e209a9cc370dbe152a77889b023bd28bed57abcc547c7fe35',
     pistas: [
       'Es el cifrado César: cada letra se ha desplazado un número fijo de posiciones en el alfabeto. ¿Qué hora marca el reloj?',
-      'El reloj marca las 7: retrocede 7 posiciones cada letra del mensaje. Ojo, el alfabeto es el español, así que la Ñ también cuenta. Por ejemplo: Z → S, L → E, Ñ → H.',
+      'El reloj marca las 7: retrocede 7 posiciones cada letra del mensaje. Ojo, el alfabeto es el español, así que la Ñ también cuenta. Por ejemplo: Z → S, L → E, Ñ → H. El alfabeto completo es: A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z.',
     ],
     recompensa: {
       letra: 'N',
@@ -674,8 +674,8 @@
     placeholder: 'Palabra',
     hash: '7d061fe58dd295bf97bf2e0a39313be7590258b4c07b22b8d90bf26806cda032',
     pistas: [
-      '¿Sabías que en otros países las notas no se llaman Do, Re, Mi…? En la notación inglesa cada nota se escribe con una letra.',
-      'La melodía es Do – La – Fa – Mi. La primera es la nota más grave del piano.',
+      '¿Sabías que en otros países las notas no se llaman Do, Re, Mi…?',
+      'En la notación inglesa cada nota se escribe con una letra. La melodía es Do – La – Fa – Mi. La primera es la nota más grave del piano.',
     ],
     recompensa: {
       letra: 'O',
