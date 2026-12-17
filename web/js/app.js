@@ -61,7 +61,7 @@
     });
     const caja = h('div', { class: 'instalar' }, [
       b,
-      h('p', { class: 'nota-pequena instalar-sub' }, 'Tendrás el expediente en tu pantalla de inicio, como una app más.'),
+      h('p', { class: 'nota-pequena instalar-sub' }, 'Tendrás el expediente en tu pantalla de inicio.'),
       ayuda,
     ]);
     return caja;
