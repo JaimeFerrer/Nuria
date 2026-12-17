@@ -331,6 +331,15 @@
         caja.append(h('div', { class: 'pista' }, [h('b', {}, `Ayuda ${k + 1}: `), p]));
         return;
       }
+      if (p.alfabeto) {
+        // alfabeto en cuadrícula, con el número de cada letra, para poder contar posiciones
+        const rejilla = h('div', { class: 'pista-alfabeto' });
+        [...p.alfabeto].forEach((letra, n) =>
+          rejilla.append(h('span', { class: 'pista-letra' }, [h('b', {}, letra), h('small', {}, String(n + 1))]))
+        );
+        caja.append(h('div', { class: 'pista' }, [h('b', {}, `Ayuda ${k + 1}: `), p.texto, rejilla]));
+        return;
+      }
       const claveGuardado = `pista-${i}-${k}`;
       const tachadas = new Set(estado.extra[claveGuardado] || []);
       const lista = h('div', { class: 'sopa-lista' });

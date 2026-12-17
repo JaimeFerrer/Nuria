@@ -473,3 +473,13 @@ body.sin-scroll { overflow: hidden; }
   0%, 30%, 60% { background: #e57373; }
   15%, 45%, 100% { background: inherit; }
 }
+
+/* ---------- alfabeto en las ayudas ---------- */
+.pista-alfabeto { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; margin: 10px 0 4px; }
+.pista-letra {
+  display: flex; flex-direction: column; align-items: center; padding: 4px 0 2px;
+  border: 1px solid rgba(227, 179, 65, .45); border-radius: 6px; background: rgba(255, 255, 255, .05);
+  font-family: 'Courier New', monospace;
+}
+.pista-letra b { font-size: 1.1rem; line-height: 1.1; }
+.pista-letra small { font-size: .62rem; opacity: .6; }

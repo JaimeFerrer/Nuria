@@ -129,7 +129,10 @@
     hash: 'a445effb64753d4e209a9cc370dbe152a77889b023bd28bed57abcc547c7fe35',
     pistas: [
       'Es el cifrado César: cada letra se ha desplazado un número fijo de posiciones en el alfabeto. ¿Qué hora marca el reloj?',
-      'El reloj marca las 7: retrocede 7 posiciones cada letra del mensaje. Ojo, el alfabeto es el español, así que la Ñ también cuenta. Por ejemplo: Z → S, L → E, Ñ → H. El alfabeto completo es: A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z.',
+      {
+        texto: 'El reloj marca las 7: retrocede 7 posiciones cada letra del mensaje. Por ejemplo: Z → S, L → E, Ñ → H. El alfabeto completo es:',
+        alfabeto: 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ',
+      },
     ],
     recompensa: {
       letra: 'N',
